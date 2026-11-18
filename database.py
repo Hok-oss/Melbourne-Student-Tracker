@@ -13,12 +13,12 @@ def create_tables():
     os.makedirs("database", exist_ok = True)
     con = connect_db()
     cur = con.cursor()
-    cur.execute(""" Create table if not exist users
+    cur.execute(""" Create table if not exists users
                    user_id          Integer primary key autoincrement,
                    username         Text Not NULL,
                    email            Text unique not NULL,
                    password_hash    Text not NULL)""")
-    cur.execute(""" Create table if not exist transactions(
+    cur.execute(""" Create table if not exists transactions(
                    transaction_id   Integer primary key autoincrement,
                    user_id          Integer not Null,
                    amount           Real not Null,
@@ -28,7 +28,7 @@ def create_tables():
                    date             Text not Null,
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""")
     # Myki tables tracking
-    cur.execute(""" Create table if not exist myki_cards(
+    cur.execute(""" Create table if not exists myki_cards(
                    myki_id          Integer primary key autoincrement,
                    user_id          Integer not Null,
                    card_name        Text not Null,
@@ -44,7 +44,7 @@ def create_tables():
                    date             Text not Null,
                    FOREIGN KEY (myki_id) REFERENCES myki_cards(myki_id))""")
     # Budget
-    cur.execute(""" Create table if not exist budgets(
+    cur.execute(""" Create table if not exists budgets(
                    budget_id        Integer primary key autoincrement,
                    user_id          Integer not null,
                    category         Text not Null,
