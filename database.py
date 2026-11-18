@@ -11,7 +11,7 @@ def create_tables():
     """Create all application database tables."""
     # Create a database folder if it doesn't exist
     os.makedirs("database", exist_ok = True)
-    con = connect_db
+    con = connect_db()
     cur = con.cursor()
     cur.execute(""" Create table if not exist users
                    user_id          Integer primary key autoincrement,
@@ -28,14 +28,14 @@ def create_tables():
                    date             Text not Null,
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""")
     # Myki tables tracking
-    cur.execute(""" Create table if not exist myki_card(
+    cur.execute(""" Create table if not exist myki_cards(
                    myki_id          Integer primary key autoincrement,
                    user_id          Integer not Null,
                    card_name        Text not Null,
                    current_balance  Real not Null default 0,
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""")
     # Myki history
-    cur.execute(""" Create table if not exist myki_history(
+    cur.execute(""" Create table if not exists myki_history(
                    history_id       Integer primary key autoincrement,
                    myki_id          Integer not Null,
                    card_name        Text not Null,
