@@ -38,6 +38,7 @@ def create_tables():
     cur.execute(""" Create table if not exist myki_history(
                    history_id       Integer primary key,
                    myki_id          Integer not Null,
+                   card_name        Text not Null,
                    amount           Real not Null,
                    activity_type    Text not Null,
                    date             text not Null,
