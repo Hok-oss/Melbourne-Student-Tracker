@@ -34,4 +34,13 @@ def create_tables():
                    card_name        Text not Null,
                    current_balance  Real not Null default 0,
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""")
+    # Myki history
+    cur.execute(""" Create table if not exist myki_history(
+                   history_id       Integer primary key,
+                   myki_id          Integer not Null,
+                   amount           Real not Null,
+                   activity_type    Text not Null,
+                   date             text not Null,
+                   FOREIGN KEY (myki_id) REFERENCES myki_cards(myki_id))""")
+
     
