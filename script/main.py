@@ -41,3 +41,11 @@ class StudentTrackerApp:
         # Clear current view
         for widget in self.main_area.winfo_children():
             widget.destroy()
+        titles = {
+            "Dashboard": "Welcome to your Deshboard",
+            "Expenses": "Expense Tracker",
+            "Myki": "Myki Tracker",
+            "Budget": "Budget Planner",
+            "Reports": "Financial Reports",
+        }
+        
