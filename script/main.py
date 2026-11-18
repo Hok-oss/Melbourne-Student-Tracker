@@ -21,3 +21,17 @@ class StudentTrackerApp:
         self.main_area = tk.Frame(root, bg = "#f0f2f5")
         self.main_area.pack(fill = "both", expand = True , padx = 20, pady = 20)
         tabs = ["Dashboard", "Expenses", "Myki", "Budget", "Reports"]
+        for tab in tabs:
+            btn = tk.Button(
+                self.navbar,
+                text = tab,
+                command = Lambda t=tab:self.switch_tab(t),
+                font = ("Helvetica", 11, "bold"),
+                bg = "#34495e",
+                fg = "white",
+                activebackground = "#1abc9c",
+                bd = 0,
+                padx = 18,
+                pady 10,
+                cursor = "hand2"
+            )
