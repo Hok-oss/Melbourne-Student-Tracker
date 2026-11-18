@@ -52,4 +52,7 @@ def create_tables():
                    period           Text not Null,
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""") 
     con.commit()
-    con.close()    
+    con.close() 
+if __name__ == "__main__":
+    create_tables() 
+    print("Database setup complete.")  
