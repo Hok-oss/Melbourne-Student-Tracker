@@ -27,4 +27,11 @@ def create_tables():
                    description      Text,
                    date             Text not Null,
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""")
+    # Myki tables tracking
+    cur.execute(""" Create tavle if not exist myki_card(
+                   myki_id          Integer primary key autoincrement,
+                   user_id          Integer not Null,
+                   card_name        Text not Null,
+                   current_balance  Real not Null default 0,
+                   FOREIGN KEY (user_id) REFERENCES users(user_id))""")
     
