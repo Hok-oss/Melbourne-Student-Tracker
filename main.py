@@ -20,3 +20,4 @@ class StudentTrackerApp:
         self.navbar.pack(fill = "x", padx = 20)
         self.main_area = tk.Frame(root, bg = "#f0f2f5")
         self.main_area.pack(fill = "both", expand = True , padx = 20, pady = 20)
+        tabs = ["Dashboard", "Expenses", "Myki", "Budget", "Reports"]
