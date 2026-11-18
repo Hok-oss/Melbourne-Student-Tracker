@@ -7,3 +7,10 @@ def connect_db():
     connection = sqlite3.connect(DATABASE_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
+def create_tables():
+    """Create all application database tables."""
+    # Create a database folder if it doesn't exist
+    os.makedirs("database", exist_ok = True)
+    connection = connect_db
+    cursor = connection.cursor()
+    
