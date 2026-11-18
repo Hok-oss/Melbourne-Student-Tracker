@@ -11,7 +11,12 @@ class StudentTrackerApp:
             root,
             text = "MYKI & STUDENT BUDGET TRACKER",
             font = ("Helvetica", 20 , "bold"),
-            bg = "f0f2f5",
+            bg = "#f0f2f5",
             fg = "#222"
         )
         header.pack(pady=(20, 15))
+        # Top nav bar
+        self.navbar = tk.Frame(root, bg = "#2c3e50")
+        self.navbar.pack(fill = "x", padx = 20)
+        self.main_area = tk.Frame(root, bg = "#f0f2f5")
+        self.main_area.pack(fill = "both", expand = True , padx = 20, pady = 20)
