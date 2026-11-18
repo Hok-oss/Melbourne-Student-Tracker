@@ -35,3 +35,5 @@ class StudentTrackerApp:
                 pady = 10,
                 cursor = "hand2"
             )
+            btn.pack(side = "left", padx = 4, pady = 8)
+            self.switch_tab("Dashboard")
