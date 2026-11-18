@@ -13,4 +13,10 @@ def create_tables():
     os.makedirs("database", exist_ok = True)
     connection = connect_db
     cursor = connection.cursor()
+    # 1. User table
+    cursor.execute(""" Create table if not exist users
+                   user_id       Integer primary key autoincrement,
+                   username      Text Not NULL,
+                   email         Text unique not NULL,
+                   password_hash Text not NULL)""")
     
