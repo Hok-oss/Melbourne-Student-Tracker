@@ -25,13 +25,13 @@ class StudentTrackerApp:
             btn = tk.Button(
                 self.navbar,
                 text = tab,
-                command = Lambda t=tab:self.switch_tab(t),
+                command = lambda t=tab:self.switch_tab(t),
                 font = ("Helvetica", 11, "bold"),
                 bg = "#34495e",
                 fg = "white",
                 activebackground = "#1abc9c",
                 bd = 0,
                 padx = 18,
-                pady 10,
+                pady = 10,
                 cursor = "hand2"
             )
