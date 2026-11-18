@@ -6,3 +6,12 @@ class StudentTrackerApp:
         self.root.title("Melbourne Myki & Student Budget Tracker")
         self.root.geometry("1000 x 650")
         self.root.configure(bg = "#f0f2f5")
+        # Header
+        header = tk.Label(
+            root,
+            text = "MYKI & STUDENT BUDGET TRACKER",
+            font = ("Helvetica", 20 , "bold"),
+            bg = "f0f2f5",
+            fg = "#222"
+        )
+        header.pack(pady=(20, 15))
