@@ -18,8 +18,8 @@ def create_tables():
                    username         Text Not NULL,
                    email            Text unique not NULL,
                    password_hash    Text not NULL)""")
-    cur.execute(""" Create table if not exist transaction(
-                   transaction_id   Interger primary key autoincrement,
+    cur.execute(""" Create table if not exist transactions(
+                   transaction_id   Integer primary key autoincrement,
                    user_id          Integer not Null,
                    amount           Real not Null,
                    category         Text not Null,
