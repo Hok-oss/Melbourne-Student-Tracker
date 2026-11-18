@@ -28,7 +28,7 @@ def create_tables():
                    date             Text not Null,
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""")
     # Myki tables tracking
-    cur.execute(""" Create tavle if not exist myki_card(
+    cur.execute(""" Create table if not exist myki_card(
                    myki_id          Integer primary key autoincrement,
                    user_id          Integer not Null,
                    card_name        Text not Null,
@@ -51,4 +51,5 @@ def create_tables():
                    budget_amount    Real not Null,
                    period           Text not Null,
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""") 
-    
+    con.commit()
+    con.close()    
