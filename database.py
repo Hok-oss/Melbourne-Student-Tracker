@@ -36,12 +36,19 @@ def create_tables():
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""")
     # Myki history
     cur.execute(""" Create table if not exist myki_history(
-                   history_id       Integer primary key,
+                   history_id       Integer primary key autoincrement,
                    myki_id          Integer not Null,
                    card_name        Text not Null,
                    amount           Real not Null,
                    activity_type    Text not Null,
-                   date             text not Null,
+                   date             Text not Null,
                    FOREIGN KEY (myki_id) REFERENCES myki_cards(myki_id))""")
-
+    # Budget
+    cur.execute(""" Create table if not exist budgets(
+                   budget_id        Integer primary key autoincrement,
+                   user_id          Integer not null,
+                   category         Text not Null,
+                   budget_amount    Real not Null,
+                   period           Text not Null,
+                   FOREIGN KEY (user_id) REFERENCES users(user_id))""") 
     
