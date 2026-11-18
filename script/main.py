@@ -37,3 +37,7 @@ class StudentTrackerApp:
             )
             btn.pack(side = "left", padx = 4, pady = 8)
             self.switch_tab("Dashboard")
+    def switch_tab(self, tab_name):
+        # Clear current view
+        for widget in self.main_area.winfo_children():
+            widget.destroy()
