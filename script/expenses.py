@@ -18,7 +18,7 @@ def add_transaction(amount, category, t_type, desc):
         return False
     finally:
         conn.close()
-def get_transaction():
+def get_transactions():
     conn = connect_db()
     cur = conn.cursur()
     cur.execute("""" 
