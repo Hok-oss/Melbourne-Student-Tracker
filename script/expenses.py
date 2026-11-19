@@ -20,12 +20,12 @@ def add_transaction(amount, category, t_type, desc):
         conn.close()
 def get_transactions():
     conn = connect_db()
-    cur = conn.cursur()
+    cur = conn.cursor()
     cur.execute("""" 
             SELECT   transaction_id, amount, category, transaction_type, description, date
             FROM     transactions
             WHERE    user_id = ?
             ORDER BY transaction_id DESC""", (CURRENT_USER_ID,))
-    row = cur.fetchall()
+    rows = cur.fetchall()
     conn.close()
     return rows
