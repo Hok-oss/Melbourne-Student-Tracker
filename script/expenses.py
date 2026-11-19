@@ -29,3 +29,11 @@ def get_transactions():
     rows = cur.fetchall()
     conn.close()
     return rows
+def delete_transaction(t_id):
+    conn = connect_db()
+    cur = conn.cursor()
+    cur.execute("Delete from transactions where transaction_id = ? AND user_id = ?", (t_id, CURRENT_USER_ID))
+    conn.commit()
+    deleted = cur.rowcount > 0
+    conn.close()
+    return deleted
