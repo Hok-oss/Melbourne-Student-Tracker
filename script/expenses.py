@@ -8,7 +8,7 @@ def add_transaction(amount, category, t_type, desc):
     cur = conn.cursor()
     try:
         cur.execute("""
-                    INSERT into transactions (user_id, amount, category, transaction_type, description, date
+                    INSERT into transactions (user_id, amount, category, transaction_type, description, date)
                     VALUES (?, ?, ?, ?, ?, ?))""", (CURRENT_USER_ID, amount, category, t_type, desc, date.today().isoformat()))
         conn.commit()
         return True
