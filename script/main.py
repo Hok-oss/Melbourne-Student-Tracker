@@ -48,4 +48,10 @@ class StudentTrackerApp:
             "Budget": "Budget Planner",
             "Reports": "Financial Reports",
         }
-        
+        tk.Label(
+            self.main_area,
+            text = titles.get(tab_name, tab_name),
+            font = ("Helvetica", 18, "bold"),
+            bg = "#f0f2f5",
+            fg = "#222"
+        ).pack(pady = 25)
