@@ -37,3 +37,11 @@ def delete_transaction(t_id):
     deleted = cur.rowcount > 0
     conn.close()
     return deleted
+def show_expenses_page(parent):
+    page = tk.Frame(parent, bg = "#f0f2f5")
+    page.pack(fill = "both", expand = True)
+    tk.Label(page, 
+             text = "Expense Tracker", font = ("Helvetica", 18, "bold"),
+             bg = "#f0f2f5",
+             fg = "#222").pack(pady = (10,15))
+    
