@@ -9,7 +9,7 @@ def add_transaction(amount, category, t_type, desc):
     try:
         cur.execute("""
                     INSERT into transactions (user_id, amount, category, transaction_type, description, date)
-                    VALUES (?, ?, ?, ?, ?, ?))""", (CURRENT_USER_ID, amount, category, t_type, desc, date.today().isoformat()))
+                    VALUES (?, ?, ?, ?, ?, ?)""", (CURRENT_USER_ID, amount, category, t_type, desc, date.today().isoformat()))
         conn.commit()
         return True
     except Exception as e:
@@ -18,7 +18,7 @@ def add_transaction(amount, category, t_type, desc):
         return False
     finally:
         conn.close()
-def get_transaction(amount, category, t_type, desc):
+def get_transaction():
     conn = connect_db()
     cur = conn.cursur()
     cur.execute("""" 
