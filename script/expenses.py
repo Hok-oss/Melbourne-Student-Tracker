@@ -47,4 +47,17 @@ def show_expenses_page(parent):
     # Input Form
     form = tk.Frame(page, bg = "#f0f2f5")
     form.pack(pady = 5)
-    tk.
+    tk.Label(form, 
+             text = "Amount ($):", 
+             bg = "#f0f2f5",
+             fg = "#222").grid(row = 0, column = 0, sticky = "e", padx = 8, pady =6)
+    amount_entry = tk.Entry(form, width = 22)
+    amount_entry.grid(row = 0, column = 1, padx = 8, pady = 6)
+    tk.Label(form,
+             text = "Category: ",
+             bg = "#f0f2f5",
+             fg = "#222").grid(row = 1, column = 0, sticky = "e", padx = 8, pady = 6)
+    categories = ["Food", "Groceries", "Rent", "Transport", "Shopping", "Entertainment", "University", "Other"]
+    category_box = ttk.Combobox(form, values = categories, state = "readonly", width = 20)
+    category_box.grid(row = 1, column = 1, padx = 8, pady = 6)
+    category_box.set("Food")
