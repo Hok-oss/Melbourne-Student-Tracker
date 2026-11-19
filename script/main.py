@@ -55,3 +55,12 @@ class StudentTrackerApp:
             bg = "#f0f2f5",
             fg = "#222"
         ).pack(pady = 25)
+        if tab_name == "Dashboard":
+            tk.Label(
+                self.main_area,
+                text = "Manage your money and Myki expenses in one place.",
+                font = ("Helvetica", 12),
+                bg = "#f0f2f5",
+                fg = "#555"
+            ).pack()
+            
