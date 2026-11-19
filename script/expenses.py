@@ -44,4 +44,7 @@ def show_expenses_page(parent):
              text = "Expense Tracker", font = ("Helvetica", 18, "bold"),
              bg = "#f0f2f5",
              fg = "#222").pack(pady = (10,15))
-    
+    # Input Form
+    form = tk.Frame(page, bg = "#f0f2f5")
+    form.pack(pady = 5)
+    tk.
