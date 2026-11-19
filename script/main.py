@@ -42,7 +42,7 @@ class StudentTrackerApp:
         for widget in self.main_area.winfo_children():
             widget.destroy()
         titles = {
-            "Dashboard": "Welcome to your Deshboard",
+            "Dashboard": "Welcome to your Dashboard",
             "Expenses": "Expense Tracker",
             "Myki": "Myki Tracker",
             "Budget": "Budget Planner",
