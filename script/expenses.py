@@ -94,3 +94,6 @@ def show_expenses_page(parent):
                        pady = 8,
                        cursor = "hand2")
     del_btn.pack(side = "left", padx = 8)
+    # History Table
+    cols = ("ID", "Amount", "Category", "Type", "Description", "Date")
+    table = ttk.Treeview(page, columns = cols, show = "headings", height = 10)
