@@ -120,3 +120,13 @@ def show_expenses_page(parent):
             refresh_table()
         else:
             messagebox.showerror("Error", "Failed to save transaction.")
+    def handle_delete(event = None):
+        selected = table.selection()
+        if not selected:
+            messagebox.showwarning("No Selection", "Select a row to delete first.")
+            return
+        t_id = table.item(selected[0])["values"][0]
+        if messagebox.askyesno("Confirm", "Delete this transaction?"):
+            if delete_transaction(t_id):
+                refresh_table()
+                
