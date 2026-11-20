@@ -18,6 +18,10 @@ def create_tables():
                    username         Text Not NULL,
                    email            Text unique not NULL,
                    password_hash    Text not NULL)""")
+    cur.execute("""
+        INSERT OR IGNORE INTO users
+        (user_id, username, email, password_hash)
+        VALUES (1, 'Demo Student','demo@example.com', 'DEVELOPMENT_ONLY')""")
     cur.execute(""" Create table if not exists transactions(
                    transaction_id   Integer primary key autoincrement,
                    user_id          Integer not Null,
