@@ -97,3 +97,12 @@ def show_expenses_page(parent):
     # History Table
     cols = ("ID", "Amount", "Category", "Type", "Description", "Date")
     table = ttk.Treeview(page, columns = cols, show = "headings", height = 10)
+    for col in cols:
+        table.heading(col, text = col)
+        table.column(col, width = 110, anchor = "center")
+    table.pack(fill = "both", expand = True, padx = 15, pady = 10)
+    def refresh_table():
+        for row in table.get_children():
+            table.delete(row)
+        for t_id, amt, cat, t_type, desc, t_date in get_transactions():
+            table.insert("", "end", values = (t_id, f"${amt:.2f}", cat, t_type, desc, t_date))
