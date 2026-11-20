@@ -1,5 +1,6 @@
 import tkinter as tk
 from database import create_tables
+from expenses import show_expenses_page
 class StudentTrackerApp:
     def __init__(self,root):
         self.root = root
