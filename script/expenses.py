@@ -68,5 +68,10 @@ def show_expenses_page(parent):
     type_box = ttk.Combobox(form, values = ["Expense", "Income"], state = "readonly", width = 20)
     type_box.grid(row = 2, column = 1, padx = 6, pady = 6)
     type_box.set("Expense")
-    
+    tk.Label(form,
+             text = "Description",
+             bg = "#f0f2f5",
+             fg = "#222").grid(row = 2, column = 0, sticky = "e", padx = 8, pady = 6)
+    desc_entry = tk.Entry(form, width = 22)
+    desc_entry.grid(row = 3, column = 1, padx = 8, pady = 6)
     
