@@ -106,3 +106,17 @@ def show_expenses_page(parent):
             table.delete(row)
         for t_id, amt, cat, t_type, desc, t_date in get_transactions():
             table.insert("", "end", values = (t_id, f"${amt:.2f}", cat, t_type, desc, t_date))
+    def handle_save(event = None):
+        try:
+            amount = float(amount_entry.get())
+            if amount <= 0:
+                raise ValueError
+        except ValueError:
+            messagebox.showerror("Invalid Input", "Enter a valid amount greater than 0.")
+            return
+        if add_transaction(amount, category_box.get(), type_box.get(), desc_entry.get().strip()):
+            amount_entry.delete(0, tk.END)
+            desc_entry.delete(0, tk.END)
+            refresh_table()
+        else:
+            messagebox.showerror("Error", "Failed to save transaction.")
