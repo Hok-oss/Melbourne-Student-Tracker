@@ -74,4 +74,23 @@ def show_expenses_page(parent):
              fg = "#222").grid(row = 2, column = 0, sticky = "e", padx = 8, pady = 6)
     desc_entry = tk.Entry(form, width = 22)
     desc_entry.grid(row = 3, column = 1, padx = 8, pady = 6)
-    
+    # Action Buttons
+    btn_frame = tk.Frame(page, bg = "#f0f2f5")
+    btn_frame.pack(pady = 12)
+    add_btn = tk.Label(btn_frame, 
+                       text = "Add Transaction", 
+                       bg = "#27ae60",
+                       fg = "white",
+                       font = ("Helvetica", 11, "bold"),
+                       padx = 16,
+                       pady = 8,
+                       cursor = "hand2")
+    add_btn.pack(side = "left", padx = 8)
+    del_btn = tk.Label(btn_frame, text = "Delete Selected",
+                       bg = "#e74c3c",
+                       fg = "white",
+                       font = ("Helvetica", 11, "bold"),
+                       padx = 16,
+                       pady = 8,
+                       cursor = "hand2")
+    del_btn.pack(side = "left", padx = 8)
