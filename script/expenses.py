@@ -129,4 +129,6 @@ def show_expenses_page(parent):
         if messagebox.askyesno("Confirm", "Delete this transaction?"):
             if delete_transaction(t_id):
                 refresh_table()
-                
+    add_btn.bind("<Button-1>", handle_save)
+    del_btn.bind("<Button-1>", handle_delete)
+    refresh_table()           
