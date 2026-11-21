@@ -42,6 +42,9 @@ class StudentTrackerApp:
         # Clear current view
         for widget in self.main_area.winfo_children():
             widget.destroy()
+        if tab_name == "Expenses":
+            show_expenses_page(self.main_area)
+            return
         titles = {
             "Dashboard": "Welcome to your Dashboard",
             "Expenses": "Expense Tracker",
