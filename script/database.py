@@ -59,4 +59,11 @@ def create_tables():
     con.close() 
 if __name__ == "__main__":
     create_tables() 
-    print("Database setup complete.")  
+    print("Database setup complete.")
+    conn = connect_db()
+    cur = conn.cursor()
+    cur.execute("Select name from dqlite_master where type = 'table';")
+    tables = cur.fetchall()
+    for table in tables:
+        print("Created table", table[0])
+    conn.close()  
