@@ -21,7 +21,7 @@ def add_transaction(amount, category, t_type, desc):
 def get_transactions():
     conn = connect_db()
     cur = conn.cursor()
-    cur.execute("""" 
+    cur.execute(""" 
             SELECT   transaction_id, amount, category, transaction_type, description, date
             FROM     transactions
             WHERE    user_id = ?
