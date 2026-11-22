@@ -53,6 +53,7 @@ class StudentTrackerApp:
         ).pack(side = "left", padx = 10)
     def show_dashboard(self):
         for widget in self.main_area.winfo_children():
+            widget.destroy()
         # Header
         header = tk.Label(
             self.main_area,
