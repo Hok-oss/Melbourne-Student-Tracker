@@ -74,6 +74,11 @@ def verify_password(password, stored_hash):
         return hmac.compare_digest(check, expected)
     except (ValueError, TypeError):
         return False
+def register_user(username, email, password):
+    username = username.strip()
+    email = email.strip().lower()
+    if not username or not email or not password:
+        return False, "Please complete all fields."
 if __name__ == "__main__":
     create_tables() 
     print("Database setup complete.")
