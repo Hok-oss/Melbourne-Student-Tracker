@@ -79,6 +79,16 @@ def register_user(username, email, password):
     email = email.strip().lower()
     if not username or not email or not password:
         return False, "Please complete all fields."
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT user_id FROM users WHERE email = ?", (email,))
+        if cur.fetchone():
+            return False, "Email already registered. Please sign in."
+        pw_hash = hash_password(password)
+        cur.execute("INSERT INTO users (username, email, password_hash) VALUES(?, ?, ?)", (username, email, pw_hash),)
+        conn.commit()
+        return True, "Registration successful!"
 if __name__ == "__main__":
     create_tables() 
     print("Database setup complete.")
