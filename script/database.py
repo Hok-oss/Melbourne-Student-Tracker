@@ -1,5 +1,8 @@
 import sqlite3
 import os
+import hashlib
+import secrets
+import hmac
 # DataBase Location
 DATABASE_PATH = os.path.join("database", "tracker.db")
 def connect_db():
