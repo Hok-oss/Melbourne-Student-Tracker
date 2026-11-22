@@ -68,6 +68,17 @@ class StudentTrackerApp:
             pady = 10,
             cursor = "hand2",
         ).pack(side = "left", padx = 10)
+        tk.Button(
+            btn_frame,
+            text = "Login",
+            command = self.open_login_view,
+            font = ("Helvetica", 12, "bold"),
+            bg = "#3498db"
+            fg = "black",
+            padx = 20,
+            pady = 10,
+            cursor = "hand2",
+        ).pack(side = "left", padx = 10)
     def switch_tab(self, tab_name):
         # Clear current view
         for widget in self.main_area.winfo_children():
