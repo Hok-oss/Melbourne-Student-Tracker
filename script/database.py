@@ -97,6 +97,25 @@ def register_user(username, email, password):
         return False, f"Database error: {err}"
     finally:
         conn.close()
+def login_user(email, password):
+    email = email.strip().lower()
+    if not email or not password:
+        return False, "Invalid email or password.", None
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT user_id, username, password_hash FROM users WHERE email = ?", (email,),)
+        row = cur.fetchone()
+        if not row:
+            return False, "Invalid email or password.", None
+        user_id, username , stored_hash = row
+        if verify_password(password, stored_hash):
+            return True, f"Welcome, {username}!", user_id
+        return False, f"Invalid email or password.", None
+    except sqlite3.Error as err:
+        return False, f"Database error: {err}", None
+    finally:
+        conn.close()
 if __name__ == "__main__":
     create_tables() 
     print("Database setup complete.")
