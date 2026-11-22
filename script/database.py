@@ -125,3 +125,9 @@ if __name__ == "__main__":
     for table in tables:
         print("Created table", table[0])
     conn.close()  
+    print("\nTesting registration...")
+    success, message = register_user("Test Student", "test@example.com", "Hello12345")
+    print("\nTesting login...")
+    success, message, user_id = login_user("test@example.com", "Hello12345")
+    print(message)
+    print("User ID:", user_id)
