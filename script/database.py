@@ -60,6 +60,10 @@ def create_tables():
                    FOREIGN KEY (user_id) REFERENCES users(user_id))""") 
     con.commit()
     con.close() 
+def has_password(password):
+    salt = secrets.token_bytes(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 600000)
+    return f"{salt.hex()}:{digest.hex()}"
 if __name__ == "__main__":
     create_tables() 
     print("Database setup complete.")
