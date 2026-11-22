@@ -23,7 +23,7 @@ class StudentTrackerApp:
         tk.Label(
             self.main_area,
             text = "Sign in or create an account to track your expenses and Myki.",
-            font = ("Helvetica", 12),
+            font = ("Helvetica", 15),
             bg = "#f0f2f5",
             fg = "#555",
         ).pack(pady = (0,25))
@@ -33,10 +33,10 @@ class StudentTrackerApp:
             btn_frame,
             text = "Register",
             command = self.open_register_view,
-            font = ("Helvetica", 12, "bold"),
+            font = ("Helvetica", 18, "bold"),
             bg = "#1abc9c",
             fg = "blue",
-            padx = 20,
+            padx = 30,
             pady = 10,
             cursor = "hand2",
         ).pack(side = "left", padx = 10)
@@ -44,10 +44,10 @@ class StudentTrackerApp:
             btn_frame,
             text = "Login",
             command = self.open_login_view,
-            font = ("Helvetica", 12, "bold"),
+            font = ("Helvetica", 18, "bold"),
             bg = "#3498db",
             fg = "blue",
-            padx = 20,
+            padx = 30,
             pady = 10,
             cursor = "hand2",
         ).pack(side = "left", padx = 10)
@@ -66,7 +66,7 @@ class StudentTrackerApp:
         # Top nav bar
         self.navbar = tk.Frame(self.main_area, bg = "#2c3e50")
         self.navbar.pack(fill = "x", padx = 20)
-        self.main_area = tk.Frame(root, bg = "#f0f2f5")
+        self.main_area = tk.Frame(self.main_area, bg = "#f0f2f5")
         self.main_area.pack(fill = "both", expand = True , padx = 20, pady = 20)
         tabs = ["Dashboard", "Expenses", "Myki", "Budget", "Reports"]
         for tab in tabs:
