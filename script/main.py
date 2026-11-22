@@ -79,6 +79,10 @@ class StudentTrackerApp:
             pady = 10,
             cursor = "hand2",
         ).pack(side = "left", padx = 10)
+    def open_register_view(self):
+        print("Register clicked")
+    def open_login_view(self):
+        print("Login clicked")
     def switch_tab(self, tab_name):
         # Clear current view
         for widget in self.main_area.winfo_children():
