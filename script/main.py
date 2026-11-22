@@ -37,7 +37,26 @@ class StudentTrackerApp:
                 cursor = "hand2"
             )
             btn.pack(side = "left", padx = 4, pady = 8)
-            self.switch_tab("Dashboard")
+            self.show_welcome_page()
+    def show_welcome_page(self):
+        for widget in self.main_area.winfo_children():
+            widget.destroy()
+        tk.Label(
+            self.main_area,
+            text = "Welcome to Melbourne Student Tracker",
+            font = ("Helvetica", 18, "bold"),
+            bg = "#f0f2f5",
+            fg = "#222"
+        ).pack(pady = (40,10))
+        tk.Label(
+            self.main_area,
+            text = "Sign in or create an account to track your expenses and Myki.",
+            font = ("Helvetica", 12),
+            bg = "#f0f2f5",
+            fg = "#555",
+        ).pack(pady = (0,25))
+        btn_frame = tk.Frame(self.main_area, bg = "#f0f2f5")
+        btn_frame.pack()
     def switch_tab(self, tab_name):
         # Clear current view
         for widget in self.main_area.winfo_children():
