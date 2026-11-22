@@ -69,7 +69,7 @@ def verify_password(password, stored_hash):
         salt_hex, hash_hex = stored_hash.split(":")
         salt = bytes.fromhex(salt_hex)
         expected = bytes.fromhex(hash_hex)
-        check = hashlib.pbkdf_hmac("sha256", password.encode(), salt, 600000)
+        check = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 600000)
         return hmac.compare_digest(check, expected)
     except (ValueError, TypeError):
         return False
