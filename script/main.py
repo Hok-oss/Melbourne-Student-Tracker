@@ -73,7 +73,7 @@ class StudentTrackerApp:
             text = "Login",
             command = self.open_login_view,
             font = ("Helvetica", 12, "bold"),
-            bg = "#3498db"
+            bg = "#3498db",
             fg = "black",
             padx = 20,
             pady = 10,
