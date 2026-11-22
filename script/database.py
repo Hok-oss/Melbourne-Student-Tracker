@@ -89,6 +89,14 @@ def register_user(username, email, password):
         cur.execute("INSERT INTO users (username, email, password_hash) VALUES(?, ?, ?)", (username, email, pw_hash),)
         conn.commit()
         return True, "Registration successful!"
+    except sqlite3.IntegrityError:
+        conn.rollback()
+        return False, "This email is already registered."
+    except sqlite3.Error as err:
+        conn.rollback()
+        return False, f"Database error: {err}"
+    finally:
+        conn.close()
 if __name__ == "__main__":
     create_tables() 
     print("Database setup complete.")
