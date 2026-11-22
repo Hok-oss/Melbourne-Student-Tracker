@@ -7,37 +7,9 @@ class StudentTrackerApp:
         self.root.title("Melbourne Myki & Student Budget Tracker")
         self.root.geometry("1000x650")
         self.root.configure(bg = "#f0f2f5")
-        # Header
-        header = tk.Label(
-            root,
-            text = "MYKI & STUDENT BUDGET TRACKER",
-            font = ("Helvetica", 20 , "bold"),
-            bg = "#f0f2f5",
-            fg = "#222"
-        )
-        header.pack(pady=(20, 15))
-        # Top nav bar
-        self.navbar = tk.Frame(root, bg = "#2c3e50")
-        self.navbar.pack(fill = "x", padx = 20)
         self.main_area = tk.Frame(root, bg = "#f0f2f5")
-        self.main_area.pack(fill = "both", expand = True , padx = 20, pady = 20)
-        tabs = ["Dashboard", "Expenses", "Myki", "Budget", "Reports"]
-        for tab in tabs:
-            btn = tk.Button(
-                self.navbar,
-                text = tab,
-                command = lambda t=tab:self.switch_tab(t),
-                font = ("Helvetica", 11, "bold"),
-                bg = "#34495e",
-                fg = "black",
-                activebackground = "#1abc9c",
-                bd = 0,
-                padx = 18,
-                pady = 10,
-                cursor = "hand2"
-            )
-            btn.pack(side = "left", padx = 4, pady = 8)
-            self.show_welcome_page()
+        self.main_area.pack(fill = "both", expand = True, padx = 20, pady = 20)
+        self.show_welcome_page()
     def show_welcome_page(self):
         for widget in self.main_area.winfo_children():
             widget.destroy()
@@ -79,10 +51,37 @@ class StudentTrackerApp:
             pady = 10,
             cursor = "hand2",
         ).pack(side = "left", padx = 10)
-    def open_register_view(self):
-        print("Register clicked")
-    def open_login_view(self):
-        print("Login clicked")
+        # Header
+        header = tk.Label(
+            root,
+            text = "MYKI & STUDENT BUDGET TRACKER",
+            font = ("Helvetica", 20 , "bold"),
+            bg = "#f0f2f5",
+            fg = "#222"
+        )
+        header.pack(pady=(20, 15))
+        # Top nav bar
+        self.navbar = tk.Frame(root, bg = "#2c3e50")
+        self.navbar.pack(fill = "x", padx = 20)
+        self.main_area = tk.Frame(root, bg = "#f0f2f5")
+        self.main_area.pack(fill = "both", expand = True , padx = 20, pady = 20)
+        tabs = ["Dashboard", "Expenses", "Myki", "Budget", "Reports"]
+        for tab in tabs:
+            btn = tk.Button(
+                self.navbar,
+                text = tab,
+                command = lambda t=tab:self.switch_tab(t),
+                font = ("Helvetica", 11, "bold"),
+                bg = "#34495e",
+                fg = "black",
+                activebackground = "#1abc9c",
+                bd = 0,
+                padx = 18,
+                pady = 10,
+                cursor = "hand2"
+            )
+            btn.pack(side = "left", padx = 4, pady = 8)
+            self.show_welcome_page()
     def switch_tab(self, tab_name):
         # Clear current view
         for widget in self.main_area.winfo_children():
@@ -112,6 +111,10 @@ class StudentTrackerApp:
                 bg = "#f0f2f5",
                 fg = "#555"
             ).pack()
+    def open_register_view(self):
+        print("Register clicked")
+    def open_login_view(self):
+        print("Login clicked")
 if __name__ == "__main__":
     create_tables()
     root = tk.Tk()
