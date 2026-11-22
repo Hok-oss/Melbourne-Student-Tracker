@@ -16,7 +16,7 @@ class StudentTrackerApp:
         tk.Label(
             self.main_area,
             text = "Welcome to Melbourne Student Tracker",
-            font = ("Helvetica", 18, "bold"),
+            font = ("Helvetica", 26, "bold"),
             bg = "#f0f2f5",
             fg = "#222"
         ).pack(pady = (40,10))
