@@ -51,9 +51,11 @@ class StudentTrackerApp:
             pady = 10,
             cursor = "hand2",
         ).pack(side = "left", padx = 10)
+    def show_dashboard(self):
+        for widget in self.main_area.winfo_children():
         # Header
         header = tk.Label(
-            root,
+            self.main_area,
             text = "MYKI & STUDENT BUDGET TRACKER",
             font = ("Helvetica", 20 , "bold"),
             bg = "#f0f2f5",
@@ -61,7 +63,7 @@ class StudentTrackerApp:
         )
         header.pack(pady=(20, 15))
         # Top nav bar
-        self.navbar = tk.Frame(root, bg = "#2c3e50")
+        self.navbar = tk.Frame(self.main_area, bg = "#2c3e50")
         self.navbar.pack(fill = "x", padx = 20)
         self.main_area = tk.Frame(root, bg = "#f0f2f5")
         self.main_area.pack(fill = "both", expand = True , padx = 20, pady = 20)
@@ -81,13 +83,13 @@ class StudentTrackerApp:
                 cursor = "hand2"
             )
             btn.pack(side = "left", padx = 4, pady = 8)
-            self.show_welcome_page()
+            self.switch_tab("Dashboard")
     def switch_tab(self, tab_name):
         # Clear current view
-        for widget in self.main_area.winfo_children():
+        for widget in self.dashboard_area.winfo_children():
             widget.destroy()
         if tab_name == "Expenses":
-            show_expenses_page(self.main_area)
+            show_expenses_page(self.dashboard_area)
             return
         titles = {
             "Dashboard": "Welcome to your Dashboard",
@@ -97,7 +99,7 @@ class StudentTrackerApp:
             "Reports": "Financial Reports",
         }
         tk.Label(
-            self.main_area,
+            self.dashboard_area,
             text = titles.get(tab_name, tab_name),
             font = ("Helvetica", 18, "bold"),
             bg = "#f0f2f5",
@@ -105,7 +107,7 @@ class StudentTrackerApp:
         ).pack(pady = 25)
         if tab_name == "Dashboard":
             tk.Label(
-                self.main_area,
+                self.dashboard_area,
                 text = "Manage your money and Myki expenses in one place.",
                 font = ("Helvetica", 12),
                 bg = "#f0f2f5",
@@ -115,6 +117,7 @@ class StudentTrackerApp:
         print("Register clicked")
     def open_login_view(self):
         print("Login clicked")
+        self.show_dashboard()
 if __name__ == "__main__":
     create_tables()
     root = tk.Tk()
