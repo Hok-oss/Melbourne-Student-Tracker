@@ -181,6 +181,28 @@ class StudentTrackerApp:
             show = "*",
         )
         self.login_password_entry.pack(pady = (4,20), ipady = 4)
+        tk.Button(
+            self.main_area,
+            text = "Login",
+            command = self.submit_login,
+            font = ("Helvetica", 13, "bold"),
+            bg = "#3498db",
+            fg = "blue",
+            padx = 28,
+            pady = 8,
+            cursor = "hand2",
+        ).pack()
+        tk.Button(
+            self.main_area,
+            text = "Back",
+            command = self.show_welcome_page,
+            font = ("Helvetica", 11),
+            bg = "#f0f2f5",
+            fg = "#555",
+            bd = 0,
+            cursor = "hand2",
+        ).pack(pady = (12,0))
+    
 if __name__ == "__main__":
     create_tables()
     root = tk.Tk()
