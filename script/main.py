@@ -138,6 +138,15 @@ class StudentTrackerApp:
             text = "Create Account",
             command = self.register_account
         ).pack(pady = 15)
+    def register_account(self):
+        username = self.username_entry.get()
+        email = self.email_entry.get()
+        password = self.password_entry.get()
+        success, message = register_user(username, email, password)
+        if success:
+            messagebox.showinfo("Success", message)
+        else:
+            messagebox.showerror("Registration Error", message)
     def open_login_view(self):
         print("Login clicked")
         self.show_dashboard()
