@@ -149,8 +149,8 @@ class StudentTrackerApp:
         else:
             messagebox.showerror("Registration Error", message)
     def open_login_view(self):
-        print("Login clicked")
-        self.show_dashboard()
+        for widget in self.main_area.winfo_children():
+            widget.destroy()
 if __name__ == "__main__":
     create_tables()
     root = tk.Tk()
