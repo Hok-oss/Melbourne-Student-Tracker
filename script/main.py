@@ -151,6 +151,13 @@ class StudentTrackerApp:
     def open_login_view(self):
         for widget in self.main_area.winfo_children():
             widget.destroy()
+        tk.Label(
+            self.main_area,
+            text = "Student Login",
+            font = ("Helvetica", 22, "bold"),
+            bg = "#f0f2f5",
+            fg = "#222",
+        ).pack(pady = (40,20))
 if __name__ == "__main__":
     create_tables()
     root = tk.Tk()
