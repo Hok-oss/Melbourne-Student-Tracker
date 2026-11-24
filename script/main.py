@@ -1,4 +1,5 @@
 import tkinter as tk
+from tkinter import messagebox
 from database import create_tables, register_user
 from expenses import show_expenses_page
 class StudentTrackerApp:
