@@ -1,5 +1,5 @@
 import tkinter as tk
-from database import create_tables
+from database import create_tables, register_user
 from expenses import show_expenses_page
 class StudentTrackerApp:
     def __init__(self,root):
@@ -66,8 +66,8 @@ class StudentTrackerApp:
         # Top nav bar
         self.navbar = tk.Frame(self.main_area, bg = "#2c3e50")
         self.navbar.pack(fill = "x", padx = 20)
-        self.main_area = tk.Frame(self.main_area, bg = "#f0f2f5")
-        self.main_area.pack(fill = "both", expand = True , padx = 20, pady = 20)
+        self.dashboard_area = tk.Frame(self.main_area, bg = "#f0f2f5")
+        self.dashboard_area.pack(fill = "both", expand = True , padx = 20, pady = 20)
         tabs = ["Dashboard", "Expenses", "Myki", "Budget", "Reports"]
         for tab in tabs:
             btn = tk.Button(
@@ -84,7 +84,7 @@ class StudentTrackerApp:
                 cursor = "hand2"
             )
             btn.pack(side = "left", padx = 4, pady = 8)
-            self.switch_tab("Dashboard")
+        self.switch_tab("Dashboard")
     def switch_tab(self, tab_name):
         # Clear current view
         for widget in self.dashboard_area.winfo_children():
@@ -115,7 +115,24 @@ class StudentTrackerApp:
                 fg = "#555"
             ).pack()
     def open_register_view(self):
+        for widget in self.main_area.winfo_children():
+            widget.destroy()
         print("Register clicked")
+        tk.Label(
+            self.main_area,
+            text = "Username: ").pack()
+        self.username_entry = tk.Entry(self.main_area)
+        self.username_entry.pack()
+        tk.Label(
+            self.main_area,
+            text = "Email:").pack()
+        self.email_entry = tk.Entry(self.main_area)
+        self.email_entry.pack()
+        tk.Label(
+            self.main_area, 
+            text = "Password:").pack()
+        tk.Entry(self.main_area,
+                 show = "*").pack()
     def open_login_view(self):
         print("Login clicked")
         self.show_dashboard()
