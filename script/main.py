@@ -131,8 +131,7 @@ class StudentTrackerApp:
         tk.Label(
             self.main_area, 
             text = "Password:").pack()
-        tk.Entry(self.main_area,
-                 show = "*").pack()
+        self.password_entry = tk.Entry(self.main_area, show = "*")
     def open_login_view(self):
         print("Login clicked")
         self.show_dashboard()
