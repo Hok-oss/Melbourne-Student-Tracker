@@ -158,6 +158,29 @@ class StudentTrackerApp:
             bg = "#f0f2f5",
             fg = "#222",
         ).pack(pady = (40,20))
+        tk.Label(
+            self.main_area,
+            text = "Email",
+            font = ("Helvetica", 12, "bold"),
+            bg = "#f0f2f5",
+            fg = "#333",
+        ).pack()
+        self.login_email_entry = tk.Entry(self.main_area, font = ("Helvetica", 12), width = 30)
+        self.login_email_entry.pack(pady = (4, 14), ipady = 4)
+        tk.Label(
+            self.main_area,
+            text = "Password",
+            font = ("Helvetica", 12, "bold"),
+            bg = "#f0f2f5",
+            fg = "#333",
+        ).pack()
+        self.login_password_entry = tk.Entry(
+            self.main_area,
+            font = ("Helvetica", 12),
+            width = 30,
+            show = "*",
+        )
+        self.login_password_entry.pack(pady = (4,20), ipady = 4)
 if __name__ == "__main__":
     create_tables()
     root = tk.Tk()
