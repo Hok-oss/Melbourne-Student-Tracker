@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
-from database import create_tables, register_user
+from database import create_tables, register_user, login_user
 from expenses import show_expenses_page
 class StudentTrackerApp:
     def __init__(self,root):
@@ -202,7 +202,15 @@ class StudentTrackerApp:
             bd = 0,
             cursor = "hand2",
         ).pack(pady = (12,0))
-    
+    def submit_login(self):
+        email = self.login_email_entry.get()
+        password = self.login_password_entry.get()
+        success , message, user_id = login_user(email, password)
+        if success:
+            self.current_user_id = user_id
+            self.open_login_view()
+        else:
+            messagebox.showerror("Login Failed", message)
 if __name__ == "__main__":
     create_tables()
     root = tk.Tk()
