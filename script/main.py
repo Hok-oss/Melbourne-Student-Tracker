@@ -132,6 +132,12 @@ class StudentTrackerApp:
             self.main_area, 
             text = "Password:").pack()
         self.password_entry = tk.Entry(self.main_area, show = "*")
+        self.password_entry.pack()
+        tk.Button(
+            self.main_area,
+            text = "Create Account",
+            command = self.register_account
+        ).pack(pady = 15)
     def open_login_view(self):
         print("Login clicked")
         self.show_dashboard()
