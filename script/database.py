@@ -4,7 +4,8 @@ import hashlib
 import secrets
 import hmac
 # DataBase Location
-DATABASE_PATH = os.path.join("database", "tracker.db")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATABASE_PATH = os.path.join(BASE_DIR, "database", "tracker.db")
 def connect_db():
     """Connect to the SQLite database"""
     con = sqlite3.connect(DATABASE_PATH)
