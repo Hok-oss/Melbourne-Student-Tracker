@@ -208,7 +208,8 @@ class StudentTrackerApp:
         success , message, user_id = login_user(email, password)
         if success:
             self.current_user_id = user_id
-            self.open_login_view()
+            messagebox.showinfo("Login Successful", message)
+            self.show_dashboard()
         else:
             messagebox.showerror("Login Failed", message)
 if __name__ == "__main__":
