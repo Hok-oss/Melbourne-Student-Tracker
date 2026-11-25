@@ -148,6 +148,10 @@ class StudentTrackerApp:
             messagebox.showinfo("Success", message)
         else:
             messagebox.showerror("Registration Error", message)
+        tk.Button(
+            self.main_area,
+            text="Back",
+            command=self.show_welcome_page).pack(pady=10)
     def open_login_view(self):
         for widget in self.main_area.winfo_children():
             widget.destroy()
