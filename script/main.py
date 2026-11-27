@@ -75,7 +75,7 @@ class StudentTrackerApp:
                 self.navbar,
                 text = tab,
                 command = lambda t=tab:self.switch_tab(t),
-                font = ("Helvetica", 11, "bold"),
+                font = ("Helvetica", 13, "bold"),
                 bg = "#34495e",
                 fg = "black",
                 activebackground = "#1abc9c",
@@ -103,7 +103,7 @@ class StudentTrackerApp:
         tk.Label(
             self.dashboard_area,
             text = titles.get(tab_name, tab_name),
-            font = ("Helvetica", 18, "bold"),
+            font = ("Helvetica", 20, "bold"),
             bg = "#f0f2f5",
             fg = "#222"
         ).pack(pady = 25)
@@ -111,7 +111,7 @@ class StudentTrackerApp:
             tk.Label(
                 self.dashboard_area,
                 text = "Manage your money and Myki expenses in one place.",
-                font = ("Helvetica", 12),
+                font = ("Helvetica", 15),
                 bg = "#f0f2f5",
                 fg = "#555"
             ).pack()
@@ -165,31 +165,26 @@ class StudentTrackerApp:
         tk.Label(
             self.main_area,
             text = "Email",
-            font = ("Helvetica", 12, "bold"),
+            font = ("Helvetica", 15, "bold"),
             bg = "#f0f2f5",
             fg = "#333",
         ).pack()
-        self.login_email_entry = tk.Entry(self.main_area, font = ("Helvetica", 12), width = 30)
+        self.login_email_entry = tk.Entry(self.main_area, font = ("Helvetica", 15), width = 30)
         self.login_email_entry.pack(pady = (4, 14), ipady = 4)
         tk.Label(
             self.main_area,
             text = "Password",
-            font = ("Helvetica", 12, "bold"),
+            font = ("Helvetica", 15, "bold"),
             bg = "#f0f2f5",
             fg = "#333",
         ).pack()
-        self.login_password_entry = tk.Entry(
-            self.main_area,
-            font = ("Helvetica", 12),
-            width = 30,
-            show = "*",
-        )
+        self.login_password_entry = tk.Entry(self.main_area,font = ("Helvetica", 15), width = 30, show = "*",)
         self.login_password_entry.pack(pady = (4,20), ipady = 4)
         tk.Button(
             self.main_area,
             text = "Login",
             command = self.submit_login,
-            font = ("Helvetica", 13, "bold"),
+            font = ("Helvetica", 15, "bold"),
             bg = "#3498db",
             fg = "blue",
             padx = 28,
@@ -200,7 +195,7 @@ class StudentTrackerApp:
             self.main_area,
             text = "Back",
             command = self.show_welcome_page,
-            font = ("Helvetica", 11),
+            font = ("Helvetica", 13),
             bg = "#f0f2f5",
             fg = "#555",
             bd = 0,
