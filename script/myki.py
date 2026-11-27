@@ -26,3 +26,12 @@ def show_myki_page(parent, user_id):
         bg = "#2c3e50",
         fg = "#1abc9c",
     ).pack(pady = 10)
+    tk.Label(
+        parent,
+        text = "Myki Card Name",
+        font = ("Helvetica", 12, "bold"),
+        bg = "#f0f2f5",
+    ).pack(pady = (20,5))
+    card_entry = tk.Entry(parent, font = ("Helvetica", 14), width = 25)
+    card_entry.pack(pady = 5, ipady = 5)
+    
