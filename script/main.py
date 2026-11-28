@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import messagebox
 from database import create_tables, register_user, login_user
 from expenses import show_expenses_page
+from myki import show_myki_page
 class StudentTrackerApp:
     def __init__(self,root):
         self.root = root
@@ -92,6 +93,9 @@ class StudentTrackerApp:
             widget.destroy()
         if tab_name == "Expenses":
             show_expenses_page(self.dashboard_area)
+            return
+        if tab_name == "Myki":
+            show_myki_page(self.dashboard_area, self.current_user_id)
             return
         titles = {
             "Dashboard": "Welcome to your Dashboard",
