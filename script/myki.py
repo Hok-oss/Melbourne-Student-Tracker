@@ -122,3 +122,16 @@ def show_myki_page(parent, user_id):
                         bg = "white",
                         fg = "#222"
                     ).pack(anchor = "w")
+                    tk.Label(
+                        card_frame,
+                        text = f"Balance: ${balance:.2f}",
+                        font = ("Helvetica", 14),
+                        bg = "white",
+                        fg = "#16a085"
+                    ).pack(anchor = "w")
+        except Exception as error:
+            messagebox.showerror("Database Error", str(error))
+        finally:
+            conn.close()
+
+
