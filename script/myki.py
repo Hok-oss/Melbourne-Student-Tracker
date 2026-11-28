@@ -45,6 +45,15 @@ def show_myki_page(parent, user_id):
     ).pack(pady = 10)
     tk.Label(
         parent,
+        text = "My Saved Myki Cards",
+        font = ("Helvetica", 16, "bold"),
+        bg = "#f0f2f5",
+        fg = "#222"
+    ).pack(pady = 15)
+    cards_frame = tk.Frame(parent, bg = "#f0f2f5")
+    cards_frame.pack(fill = "x", padx = 20)
+    tk.Label(
+        parent,
         text = "Myki Card Name",
         font = ("Helvetica", 12, "bold"),
         bg = "#f0f2f5",
