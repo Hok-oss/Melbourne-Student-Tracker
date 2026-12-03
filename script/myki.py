@@ -199,3 +199,8 @@ def load_myki_cards():
         bg="#f0f2f5",
         fg="#222"
     ).pack(pady=15)
+    cards_frame = tk.Frame(
+        parent,
+        bg="#f0f2f5"
+    )
+    cards_frame.pack(fill="x", padx=20)
