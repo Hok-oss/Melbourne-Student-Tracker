@@ -252,3 +252,15 @@ def load_myki_cards():
         width=25
     )
     top_up_entry.pack(pady=5, ipady=5)
+    tk.Button(
+        parent,
+        text="Top Up",
+        command=handle_top_up,
+        font=("Helvetica", 14, "bold"),
+        bg="#3498db",
+        fg="black",
+        padx=30,
+        pady=10,
+        cursor="hand2"
+    ).pack(pady=15)
+
