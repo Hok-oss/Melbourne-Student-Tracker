@@ -239,5 +239,16 @@ def load_myki_cards():
         width=25,
         state="readonly"
     )
-
     card_dropdown.pack(pady=5)
+    tk.Label(
+        parent,
+        text="Top Up Amount ($)",
+        font=("Helvetica", 12, "bold"),
+        bg="#f0f2f5"
+    ).pack(pady=(10, 5))
+    top_up_entry = tk.Entry(
+        parent,
+        font=("Helvetica", 14),
+        width=25
+    )
+    top_up_entry.pack(pady=5, ipady=5)
