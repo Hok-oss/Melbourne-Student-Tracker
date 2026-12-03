@@ -227,3 +227,17 @@ def load_myki_cards():
         pady=10,
         cursor="hand2"
     ).pack(pady=15)
+    tk.Label(
+        parent,
+        text="Select Myki Card",
+        font=("Helvetica", 12, "bold"),
+        bg="#f0f2f5"
+    ).pack(pady=(10, 5))
+    card_dropdown = ttk.Combobox(
+        parent,
+        font=("Helvetica", 12),
+        width=25,
+        state="readonly"
+    )
+
+    card_dropdown.pack(pady=5)
