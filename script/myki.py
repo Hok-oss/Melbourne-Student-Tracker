@@ -210,11 +210,20 @@ def load_myki_cards():
         font=("Helvetica", 12, "bold"),
         bg="#f0f2f5"
     ).pack(pady=(20, 5))
-
     card_entry = tk.Entry(
         parent,
         font=("Helvetica", 14),
         width=25
     )
-
     card_entry.pack(pady=5, ipady=5)
+    tk.Button(
+        parent,
+        text="Add Myki Card",
+        command = handle_add_card,
+        font=("Helvetica", 12, "bold"),
+        bg="#1abc9c",
+        fg="black",
+        padx=20,
+        pady=10,
+        cursor="hand2"
+    ).pack(pady=15)
