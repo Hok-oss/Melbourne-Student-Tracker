@@ -121,3 +121,25 @@ def load_card_options():
         messagebox.showerror("Database Error", str(error))
     finally:
         conn.close()
+def load_myki_cards():
+        for widget in cards_frame.winfo_children():
+            widget.destroy()
+        conn = connect_db()
+        cur = conn.cursor()
+        try:
+            cur.execute(
+                """SELECT myki_id, card_name, current_balance
+                FROM myki_cards
+                WHERE user_id = ?""",
+                (user_id,)
+            )
+            cards = cur.fetchall()
+            if not cards:
+                tk.Label(
+                    cards_frame,
+                    text="No Myki cards added yet.",
+                    font=("Helvetica", 12),
+                    bg="#f0f2f5",
+                    fg="#777"
+                ).pack(pady=10)
+            
