@@ -95,3 +95,29 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
+def load_card_options():
+    card_lookup.clear()
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute(
+            """SELECT myki_id, card_name
+            FROM myki_cards
+            WHERE user_id = ?""",
+            (user_id,)
+        )
+        cards = cur.fetchall()
+        options = []
+        for myki_id, card_name in cards:
+            display_name = f"{card_name} (ID: {myki_id})"
+            options.append(display_name)
+            card_lookup[display_name] = myki_id
+        card_dropdown["values"] = options
+        if options:
+            card_dropdown.current(0)
+        else:
+            card_dropdown.set("")
+    except Exception as error:
+        messagebox.showerror("Database Error", str(error))
+    finally:
+        conn.close()
