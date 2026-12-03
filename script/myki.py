@@ -171,24 +171,31 @@ def load_myki_cards():
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
-tk.Label(
+    tk.Label(
         parent,
         text = "Myki Tracker",
         font = ("Helvetica", 24, "bold"),
         bg = "#f0f2f5",
         fg = "#222"
     ).pack(pady = 20) 
-balance_card = tk.Frame(
+    balance_card = tk.Frame(
         parent,
         bg="#2c3e50",
         padx=30,
         pady=25
     )
-balance_card.pack(pady=15, padx=20, fill="x")
-tk.Label(
+    balance_card.pack(pady=15, padx=20, fill="x")
+    tk.Label(
         balance_card,
         text="$0.00",
         font=("Helvetica", 30, "bold"),
         bg="#2c3e50",
         fg="#1abc9c"
     ).pack(pady=10)
+    tk.Label(
+        parent,
+        text="My Saved Myki Cards",
+        font=("Helvetica", 16, "bold"),
+        bg="#f0f2f5",
+        fg="#222"
+    ).pack(pady=15)
