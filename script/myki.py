@@ -171,4 +171,10 @@ def load_myki_cards():
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
-            
+    tk.Label(
+        parent,
+        text = "Myki Tracker",
+        font = ("Helvetica", 24, "bold"),
+        bg = "#f0f2f5",
+        fg = "#222"
+    ).pack(pady = 20)    
