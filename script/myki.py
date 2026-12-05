@@ -71,5 +71,11 @@ def show_myki_page(parent, user_id):
                 return
             card_name = row[0]
             now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            cur.execute(
+                """UPDATE myki_cards
+                SET current_balance = current_balance + ?
+                WHERE myki_id = ? AND user_id = ?""",
+                (amount, myki_id, user_id)
+            )
 
             
