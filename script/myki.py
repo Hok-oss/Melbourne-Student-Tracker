@@ -192,3 +192,76 @@ def show_myki_page(parent, user_id):
         bg="#2c3e50",
         fg="#1abc9c"
     ).pack(pady=10)
+    tk.Label(
+        parent,
+        text="My Saved Myki Cards",
+        font=("Helvetica", 16, "bold"),
+        bg="#f0f2f5",
+        fg="#222"
+    ).pack(pady=15)
+    cards_frame = tk.Frame(
+        parent,
+        bg="#f0f2f5"
+    )
+    cards_frame.pack(fill="x", padx=20)
+    tk.Label(
+        parent,
+        text="Myki Card Name",
+        font=("Helvetica", 12, "bold"),
+        bg="#f0f2f5"
+    ).pack(pady=(20, 5))
+    card_entry = tk.Entry(
+        parent,
+        font=("Helvetica", 14),
+        width=25
+    )
+    card_entry.pack(pady=5, ipady=5)
+    tk.Button(
+        parent,
+        text="Add Myki Card",
+        command=handle_add_card,
+        font=("Helvetica", 12, "bold"),
+        bg="#1abc9c",
+        fg="black",
+        padx=20,
+        pady=10,
+        cursor="hand2"
+    ).pack(pady=15)
+    tk.Label(
+        parent,
+        text="Select Myki Card",
+        font=("Helvetica", 12, "bold"),
+        bg="#f0f2f5"
+    ).pack(pady=(10, 5))
+    card_dropdown = ttk.Combobox(
+        parent,
+        font=("Helvetica", 12),
+        width=25,
+        state="readonly"
+    )
+    card_dropdown.pack(pady=5)
+    tk.Label(
+        parent,
+        text="Top Up Amount ($)",
+        font=("Helvetica", 12, "bold"),
+        bg="#f0f2f5"
+    ).pack(pady=(10, 5))
+    top_up_entry = tk.Entry(
+        parent,
+        font=("Helvetica", 14),
+        width=25
+    )
+    top_up_entry.pack(pady=5, ipady=5)
+    tk.Button(
+        parent,
+        text="Top Up",
+        command=handle_top_up,
+        font=("Helvetica", 14, "bold"),
+        bg="#3498db",
+        fg="black",
+        padx=30,
+        pady=10,
+        cursor="hand2"
+    ).pack(pady=15)
+    load_myki_cards()
+    load_card_options()
