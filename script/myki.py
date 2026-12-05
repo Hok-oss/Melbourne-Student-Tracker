@@ -77,5 +77,24 @@ def show_myki_page(parent, user_id):
                 WHERE myki_id = ? AND user_id = ?""",
                 (amount, myki_id, user_id)
             )
+            cur.execute(
+                """INSERT INTO myki_history
+                (myki_id, card_name, amount, activity_type, date)
+                VALUES (?, ?, ?, ?, ?)""",
+                (myki_id, card_name, amount, "Top Up", now)
+            )
+            conn.commit()
+            messagebox.showinfo(
+                "Success",
+                f"${amount:.2f} added to {card_name}!"
+            )
+            top_up_entry.delete(0, tk.END)
+            load_myki_cards()
+            load_card_options()
+        except Exception as error:
+            conn.rollback()
+            messagebox.showerror("Database Error", str(error))
+        finally:
+            conn.close()
 
-            
+    
