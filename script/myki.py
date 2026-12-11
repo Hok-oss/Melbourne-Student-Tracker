@@ -57,4 +57,101 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
-            
+    def handle_top_up():
+        selected_card = card_dropdown.get()
+        raw_amount = top_up_entry.get().strip()
+        if not selected_card or not raw_amount:
+            messagebox.showerror(
+                "Error",
+                "Please select a card and enter an amount."
+            )
+            return
+        try:
+            amount = float(raw_amount)
+            if amount <= 0:
+                raise ValueError
+        except ValueError:
+            messagebox.showerror(
+                "Error",
+                "Please enter a valid amount greater than zero."
+            )
+            return
+        myki_id = card_lookup.get(selected_card)
+        if myki_id is None:
+            messagebox.showerror(
+                "Error",
+                "Please select a valid Myki card."
+            )
+            return
+        conn = connect_db()
+        cur = conn.cursor()
+        try:
+            cur.execute(
+                """SELECT card_name FROM myki_cards
+                WHERE myki_id = ? AND user_id = ?""",
+                (myki_id, user_id)
+            )
+            row = cur.fetchone()
+            if row is None:
+                messagebox.showerror(
+                    "Error",
+                    "Myki card not found."
+                )
+                return
+            card_name = row[0]
+            now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            # Update Myki balance
+            cur.execute(
+                """UPDATE myki_cards
+                SET current_balance = current_balance + ?
+                WHERE myki_id = ? AND user_id = ?""",
+                (amount, myki_id, user_id)
+            )
+            # Save top-up history
+            cur.execute(
+                """INSERT INTO myki_history
+                (myki_id, card_name, amount, activity_type, date)
+                VALUES (?, ?, ?, ?, ?)""",
+                (myki_id, card_name, amount, "Top Up", now)
+            )
+            conn.commit()
+            messagebox.showinfo(
+                "Success",
+                f"${amount:.2f} added to {card_name}!"
+            )
+            top_up_entry.delete(0, tk.END)
+            load_myki_cards()
+            load_card_options()
+            update_balance_display()
+            load_myki_history()
+        except Exception as error:
+            conn.rollback()
+            messagebox.showerror("Database Error", str(error))
+        finally:
+            conn.close()
+    def load_card_options():
+        card_lookup.clear()
+        conn = connect_db()
+        cur = conn.cursor()
+        try:
+            cur.execute(
+                """SELECT myki_id, card_name
+                FROM myki_cards
+                WHERE user_id = ?""",
+                (user_id,)
+            )
+            cards = cur.fetchall()
+            options = []
+            for myki_id, card_name in cards:
+                display_name = f"{card_name} (ID: {myki_id})"
+                options.append(display_name)
+                card_lookup[display_name] = myki_id
+            card_dropdown["values"] = options
+            if options:
+                card_dropdown.current(0)
+            else:
+                card_dropdown.set("")
+        except Exception as error:
+            messagebox.showerror("Database Error", str(error))
+        finally:
+            conn.close()
