@@ -21,3 +21,8 @@ def show_myki_page(parent, user_id):
             return 0.00
         finally:
             conn.close()
+    def update_balance_display():
+        total_balance = get_total_balance()
+        balance_label.config(
+            text = f"${total_balance:.2f}"
+        )
