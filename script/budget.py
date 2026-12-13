@@ -175,4 +175,56 @@ def show_budget_page(parent, user_id):
     remaining_label = create_summary_card(
         summary_frame, "Remaining", "#27ae60"
     )
+    form_frame = tk.LabelFrame(
+        main_frame,
+        text="Add Monthly Budget",
+        font=("Arial", 11, "bold"),
+        bg="white",
+        fg="#2c3e50",
+        padx=12,
+        pady=10
+    )
+
+    form_frame.pack(fill="x", pady=12)
+    # Category
+    tk.Label(
+        form_frame,
+        text="Category:",
+        bg="white"
+    ).grid(row=0, column=0, padx=5, pady=8, sticky="w")
+    category_var = tk.StringVar()
+    category_box = ttk.Combobox(
+        form_frame,
+        textvariable=category_var,
+        values=categories,
+        state="readonly",
+        width=18
+    )
+    category_box.grid(row=0, column=1, padx=5, pady=8)
+    # Amount
+    tk.Label(
+        form_frame,
+        text="Budget Amount ($):",
+        bg="white"
+    ).grid(row=0, column=2, padx=5, pady=8, sticky="w")
+    amount_entry = tk.Entry(
+        form_frame,
+        width=15,
+        font=("Arial", 10)
+    )
+    amount_entry.grid(row=0, column=3, padx=5, pady=8)
+    # Period
+    tk.Label(
+        form_frame,
+        text="Month (YYYY-MM):",
+        bg="white"
+    ).grid(row=0, column=4, padx=5, pady=8, sticky="w")
+    period_entry = tk.Entry(
+        form_frame,
+        textvariable=period_var,
+        width=12,
+        font=("Arial", 10)
+    )
+    period_entry.grid(row=0, column=5, padx=5, pady=8)
+
     
