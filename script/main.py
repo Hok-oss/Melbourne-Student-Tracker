@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, ttk
 from database import create_tables, register_user, login_user, connect_db
 from expenses import show_expenses_page
 from myki import show_myki_page

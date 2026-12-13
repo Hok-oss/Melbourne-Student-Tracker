@@ -1,0 +1,109 @@
+
+import tkinter as tk
+from tkinter import messagebox, ttk, simpledialog
+import sqlite3
+from datetime import datetime
+from database import connect_db
+def add_budget(user_id, category, budget_amount, period):
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            SELECT budget_id
+            FROM budgets
+            WHERE user_id = ?
+            AND category = ?
+            AND period = ?
+        """, (user_id, category, period))
+        existing_budget = cur.fetchone()
+        if existing_budget:
+            return False, "A budget for this category already exists."
+        cur.execute("""
+            INSERT INTO budgets (
+                user_id,
+                category,
+                budget_amount,
+                period
+            )
+            VALUES (?, ?, ?, ?)
+        """, (user_id, category, budget_amount, period))
+        conn.commit()
+        return True, "Budget added successfully!"
+    except sqlite3.Error as error:
+        conn.rollback()
+        return False, f"Database error: {error}"
+    finally:
+        conn.close()
+def get_budgets(user_id, period):
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            SELECT budget_id, category, budget_amount
+            FROM budgets
+            WHERE user_id = ?
+            AND period = ?
+            ORDER BY category
+        """, (user_id, period))
+        budgets = cur.fetchall()
+        return budgets
+    except sqlite3.Error as error:
+        print("Error retrieving budgets:", error)
+        return []
+    finally:
+        conn.close()
+def get_actual_spending(user_id, category, period):
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            SELECT COALESCE(SUM(amount), 0)
+            FROM transactions
+            WHERE user_id = ?
+            AND category = ?
+            AND transaction_type = 'Expense'
+            AND substr(date, 1, 7) = ?
+        """, (user_id, category, period))
+        result = cur.fetchone()
+        return float(result[0] or 0)
+    except sqlite3.Error as error:
+        print("Error calculating spending:", error)
+        return 0.0
+    finally:
+        conn.close()
+def update_budget(user_id, budget_id, budget_amount):
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            UPDATE budgets
+            SET budget_amount = ?
+            WHERE budget_id = ?
+            AND user_id = ?
+        """, (budget_amount, budget_id, user_id))
+        conn.commit()
+        if cur.rowcount > 0:
+            return True, "Budget updated successfully!"
+        return False, "Budget could not be found."
+    except sqlite3.Error as error:
+        conn.rollback()
+        return False, f"Database error: {error}"
+    finally:
+        conn.close()
+def delete_budget(user_id, budget_id):
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            DELETE FROM budgets
+            WHERE budget_id = ?
+            AND user_id = ?
+        """, (budget_id, user_id))
+        conn.commit()
+        return cur.rowcount > 0
+    except sqlite3.Error as error:
+        conn.rollback()
+        print("Error deleting budget:", error)
+        return False
+    finally:
+        conn.close()
