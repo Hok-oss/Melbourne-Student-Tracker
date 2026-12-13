@@ -295,3 +295,79 @@ def show_budget_page(parent, user_id):
         maximum=100
     )
     progress_bar.pack(fill="x", pady=8)
+    def refresh_budgets():
+
+        selected_period = period_var.get().strip()
+
+        try:
+            datetime.strptime(selected_period, "%Y-%m")
+        except ValueError:
+            messagebox.showerror(
+                "Invalid Month",
+                "Please enter the month in YYYY-MM format."
+            )
+            return
+
+        for item in tree.get_children():
+            tree.delete(item)
+
+        budgets = get_budgets(user_id, selected_period)
+
+        total_budget = 0
+        total_spent = 0
+
+        for budget in budgets:
+
+            budget_id = budget[0]
+            category = budget[1]
+            budget_amount = float(budget[2])
+
+            actual_spending = get_actual_spending(
+                user_id,
+                category,
+                selected_period
+            )
+
+            remaining = budget_amount - actual_spending
+
+            if budget_amount > 0:
+                progress = (actual_spending / budget_amount) * 100
+            else:
+                progress = 0
+
+            total_budget += budget_amount
+            total_spent += actual_spending
+
+            tree.insert(
+                "",
+                "end",
+                values=(
+                    budget_id,
+                    category,
+                    f"${budget_amount:.2f}",
+                    f"${actual_spending:.2f}",
+                    f"${remaining:.2f}",
+                    f"{progress:.1f}%"
+                )
+            )
+
+        total_remaining = total_budget - total_spent
+
+        total_budget_label.config(
+            text=f"${total_budget:.2f}"
+        )
+
+        total_spent_label.config(
+            text=f"${total_spent:.2f}"
+        )
+
+        remaining_label.config(
+            text=f"${total_remaining:.2f}",
+            fg="#27ae60" if total_remaining >= 0 else "#e74c3c"
+        )
+
+        progress_text.config(
+            text="Select a budget to view its progress."
+        )
+
+        progress_bar["value"] = 0
