@@ -2,8 +2,10 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from datetime import datetime
 from database import connect_db
+
 def show_myki_page(parent, user_id):
     card_lookup = {}
+    # ---------------- GET TOTAL MYKI BALANCE ----------------
     def get_total_balance():
         conn = connect_db()
         cur = conn.cursor()
@@ -11,8 +13,8 @@ def show_myki_page(parent, user_id):
             cur.execute(
                 """SELECT SUM(current_balance)
                 FROM myki_cards
-                WHERE user_id = ?,
-                (user_id,)"""
+                WHERE user_id = ?""",
+                (user_id,)
             )
             result = cur.fetchone()[0]
             return result if result is not None else 0.00
@@ -21,11 +23,13 @@ def show_myki_page(parent, user_id):
             return 0.00
         finally:
             conn.close()
+    # ---------------- UPDATE BALANCE DISPLAY ----------------
     def update_balance_display():
         total_balance = get_total_balance()
         balance_label.config(
-            text = f"${total_balance:.2f}"
+            text=f"${total_balance:.2f}"
         )
+    # ---------------- ADD MYKI CARD ----------------
     def handle_add_card():
         card_name = card_entry.get().strip()
         if not card_name:
@@ -57,6 +61,7 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
+    # ---------------- TOP UP MYKI ----------------
     def handle_top_up():
         selected_card = card_dropdown.get()
         raw_amount = top_up_entry.get().strip()
@@ -129,6 +134,7 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
+    # ---------------- LOAD CARD DROPDOWN ----------------
     def load_card_options():
         card_lookup.clear()
         conn = connect_db()
@@ -155,6 +161,7 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
+    # ---------------- DISPLAY SAVED MYKI CARDS ----------------
     def load_myki_cards():
         for widget in cards_frame.winfo_children():
             widget.destroy()
@@ -204,35 +211,34 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
-        def load_myki_history():
-            for widget in history_frame.winfo_children():
-                widget.destroy()
-            conn = connect_db()
-            cur = conn.cursor()
-            try:
-                cur.execute(
-                    """SELECT card_name, activity_type, amount, date
-                    FROM myki_history
-                    WHERE myki_id IN (
+    # ---------------- LOAD MYKI TRANSACTION HISTORY ----------------
+    def load_myki_history():
+        for widget in history_frame.winfo_children():
+            widget.destroy()
+        conn = connect_db()
+        cur = conn.cursor()
+        try:
+            cur.execute(
+                """SELECT card_name, activity_type, amount, date
+                FROM myki_history
+                WHERE myki_id IN (
                     SELECT myki_id
                     FROM myki_cards
                     WHERE user_id = ?
-                    )
-                    ORDER BY history_id DESC""",
-                    (user_id,)
                 )
-                transactions = cur.fetchall()
-                if not transactions:
-                    tk.Label(
-                        history_frame,
-                        text="No transactions yet.",
-                        font=("Helvetica", 12),
+                ORDER BY history_id DESC""",
+                (user_id,)
+            )
+            transactions = cur.fetchall()
+            if not transactions:
+                tk.Label(
+                    history_frame,
+                    text="No transactions yet.",
+                    font=("Helvetica", 12),
                     bg="#f0f2f5",
                     fg="#777"
                 ).pack(pady=10)
-
             for card_name, activity_type, amount, date in transactions:
-
                 transaction_frame = tk.Frame(
                     history_frame,
                     bg="white",
@@ -241,9 +247,7 @@ def show_myki_page(parent, user_id):
                     highlightbackground="#ddd",
                     highlightthickness=1
                 )
-
                 transaction_frame.pack(fill="x", pady=5)
-
                 tk.Label(
                     transaction_frame,
                     text=card_name,
@@ -251,7 +255,6 @@ def show_myki_page(parent, user_id):
                     bg="white",
                     fg="#222"
                 ).pack(anchor="w")
-
                 tk.Label(
                     transaction_frame,
                     text=f"{activity_type} | ${amount:.2f}",
@@ -259,7 +262,6 @@ def show_myki_page(parent, user_id):
                     bg="white",
                     fg="#16a085"
                 ).pack(anchor="w")
-
                 tk.Label(
                     transaction_frame,
                     text=date,
@@ -271,3 +273,130 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
+    # ---------------- MYKI PAGE UI ----------------
+    # Page heading
+    tk.Label(
+        parent,
+        text="Myki Tracker",
+        font=("Helvetica", 24, "bold"),
+        bg="#f0f2f5",
+        fg="#222"
+    ).pack(pady=20)
+    # Balance card
+    balance_card = tk.Frame(
+        parent,
+        bg="#2c3e50",
+        padx=30,
+        pady=25
+    )
+    balance_card.pack(pady=15, padx=20, fill="x")
+    tk.Label(
+        balance_card,
+        text="TOTAL MYKI BALANCE",
+        font=("Helvetica", 12, "bold"),
+        bg="#2c3e50",
+        fg="white"
+    ).pack()
+    balance_label = tk.Label(
+        balance_card,
+        text="$0.00",
+        font=("Helvetica", 30, "bold"),
+        bg="#2c3e50",
+        fg="#1abc9c"
+    )
+    balance_label.pack(pady=10)
+    # Saved cards heading
+    tk.Label(
+        parent,
+        text="My Saved Myki Cards",
+        font=("Helvetica", 16, "bold"),
+        bg="#f0f2f5",
+        fg="#222"
+    ).pack(pady=15)
+    # Saved cards frame
+    cards_frame = tk.Frame(
+        parent,
+        bg="#f0f2f5"
+    )
+    cards_frame.pack(fill="x", padx=20)
+    # Add Myki card
+    tk.Label(
+        parent,
+        text="Myki Card Name",
+        font=("Helvetica", 12, "bold"),
+        bg="#f0f2f5"
+    ).pack(pady=(20, 5))
+    card_entry = tk.Entry(
+        parent,
+        font=("Helvetica", 14),
+        width=25
+    )
+    card_entry.pack(pady=5, ipady=5)
+    tk.Button(
+        parent,
+        text="Add Myki Card",
+        command=handle_add_card,
+        font=("Helvetica", 12, "bold"),
+        bg="#1abc9c",
+        fg="black",
+        padx=20,
+        pady=10,
+        cursor="hand2"
+    ).pack(pady=15)
+    # Select Myki card
+    tk.Label(
+        parent,
+        text="Select Myki Card",
+        font=("Helvetica", 12, "bold"),
+        bg="#f0f2f5"
+    ).pack(pady=(10, 5))
+    card_dropdown = ttk.Combobox(
+        parent,
+        font=("Helvetica", 12),
+        width=25,
+        state="readonly"
+    )
+    card_dropdown.pack(pady=5)
+    # Top-up amount
+    tk.Label(
+        parent,
+        text="Top Up Amount ($)",
+        font=("Helvetica", 12, "bold"),
+        bg="#f0f2f5"
+    ).pack(pady=(10, 5))
+    top_up_entry = tk.Entry(
+        parent,
+        font=("Helvetica", 14),
+        width=25
+    )
+    top_up_entry.pack(pady=5, ipady=5)
+    # Top-up button
+    tk.Button(
+        parent,
+        text="Top Up",
+        command=handle_top_up,
+        font=("Helvetica", 14, "bold"),
+        bg="#3498db",
+        fg="black",
+        padx=30,
+        pady=10,
+        cursor="hand2"
+    ).pack(pady=15)
+    # Transaction History heading
+    tk.Label(
+        parent,
+        text="Myki Transaction History",
+        font=("Helvetica", 16, "bold"),
+        bg="#f0f2f5",
+        fg="#222"
+    ).pack(pady=15)
+    # Transaction History frame
+    history_frame = tk.Frame(
+        parent,
+        bg="#f0f2f5"
+    )
+    history_frame.pack(fill="x", padx=20)
+    load_myki_cards()
+    load_card_options()
+    update_balance_display()
+    load_myki_history()
