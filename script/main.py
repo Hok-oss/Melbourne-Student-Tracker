@@ -92,7 +92,7 @@ class StudentTrackerApp:
         for widget in self.dashboard_area.winfo_children():
             widget.destroy()
         if tab_name == "Expenses":
-            show_expenses_page(self.dashboard_area)
+            show_expenses_page(self.dashboard_area, self.current_user_id)
             return
         if tab_name == "Myki":
             show_myki_page(self.dashboard_area, self.current_user_id)
@@ -143,6 +143,11 @@ class StudentTrackerApp:
             text = "Create Account",
             command = self.register_account
         ).pack(pady = 15)
+        tk.Button(
+            self.main_area,
+            text="Back",
+            command=self.show_welcome_page
+        ).pack(pady=10)
     def register_account(self):
         username = self.username_entry.get()
         email = self.email_entry.get()
@@ -152,10 +157,6 @@ class StudentTrackerApp:
             messagebox.showinfo("Success", message)
         else:
             messagebox.showerror("Registration Error", message)
-        tk.Button(
-            self.main_area,
-            text="Back",
-            command=self.show_welcome_page).pack(pady=10)
     def open_login_view(self):
         for widget in self.main_area.winfo_children():
             widget.destroy()
