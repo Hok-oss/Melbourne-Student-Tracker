@@ -265,7 +265,6 @@ def show_myki_page(parent, user_id):
         finally:
             conn.close()
     # ---------------- MYKI PAGE UI ----------------
-    # Page heading
     tk.Label(
         parent,
         text="Myki Tracker",
@@ -273,7 +272,6 @@ def show_myki_page(parent, user_id):
         bg="#f0f2f5",
         fg="#222"
     ).pack(pady=20)
-    # Balance card
     balance_card = tk.Frame(
         parent,
         bg="#2c3e50",
@@ -296,7 +294,6 @@ def show_myki_page(parent, user_id):
         fg="#1abc9c"
     )
     balance_label.pack(pady=10)
-    # Saved cards heading
     tk.Label(
         parent,
         text="My Saved Myki Cards",
@@ -304,13 +301,11 @@ def show_myki_page(parent, user_id):
         bg="#f0f2f5",
         fg="#222"
     ).pack(pady=15)
-    # Saved cards frame
     cards_frame = tk.Frame(
         parent,
         bg="#f0f2f5"
     )
     cards_frame.pack(fill="x", padx=20)
-    # Add Myki card
     tk.Label(
         parent,
         text="Myki Card Name",
@@ -334,7 +329,6 @@ def show_myki_page(parent, user_id):
         pady=10,
         cursor="hand2"
     ).pack(pady=15)
-    # Select Myki card
     tk.Label(
         parent,
         text="Select Myki Card",
@@ -348,7 +342,6 @@ def show_myki_page(parent, user_id):
         state="readonly"
     )
     card_dropdown.pack(pady=5)
-    # Top-up amount
     tk.Label(
         parent,
         text="Top Up Amount ($)",
@@ -361,7 +354,6 @@ def show_myki_page(parent, user_id):
         width=25
     )
     top_up_entry.pack(pady=5, ipady=5)
-    # Top-up button
     tk.Button(
         parent,
         text="Top Up",
@@ -373,7 +365,6 @@ def show_myki_page(parent, user_id):
         pady=10,
         cursor="hand2"
     ).pack(pady=15)
-    # Transaction History heading
     tk.Label(
         parent,
         text="Myki Transaction History",
@@ -381,7 +372,6 @@ def show_myki_page(parent, user_id):
         bg="#f0f2f5",
         fg="#222"
     ).pack(pady=15)
-    # Transaction History frame
     history_frame = tk.Frame(
         parent,
         bg="#f0f2f5"
