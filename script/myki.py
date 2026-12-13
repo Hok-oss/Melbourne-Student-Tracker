@@ -5,7 +5,6 @@ from database import connect_db
 
 def show_myki_page(parent, user_id):
     card_lookup = {}
-    # ---------------- GET TOTAL MYKI BALANCE ----------------
     def get_total_balance():
         conn = connect_db()
         cur = conn.cursor()
@@ -23,13 +22,11 @@ def show_myki_page(parent, user_id):
             return 0.00
         finally:
             conn.close()
-    # ---------------- UPDATE BALANCE DISPLAY ----------------
     def update_balance_display():
         total_balance = get_total_balance()
         balance_label.config(
             text=f"${total_balance:.2f}"
         )
-    # ---------------- ADD MYKI CARD ----------------
     def handle_add_card():
         card_name = card_entry.get().strip()
         if not card_name:
@@ -61,7 +58,6 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
-    # ---------------- TOP UP MYKI ----------------
     def handle_top_up():
         selected_card = card_dropdown.get()
         raw_amount = top_up_entry.get().strip()
@@ -105,14 +101,12 @@ def show_myki_page(parent, user_id):
                 return
             card_name = row[0]
             now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            # Update Myki balance
             cur.execute(
                 """UPDATE myki_cards
                 SET current_balance = current_balance + ?
                 WHERE myki_id = ? AND user_id = ?""",
                 (amount, myki_id, user_id)
             )
-            # Save top-up history
             cur.execute(
                 """INSERT INTO myki_history
                 (myki_id, card_name, amount, activity_type, date)
@@ -134,7 +128,6 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
-    # ---------------- LOAD CARD DROPDOWN ----------------
     def load_card_options():
         card_lookup.clear()
         conn = connect_db()
@@ -161,7 +154,6 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
-    # ---------------- DISPLAY SAVED MYKI CARDS ----------------
     def load_myki_cards():
         for widget in cards_frame.winfo_children():
             widget.destroy()
@@ -211,7 +203,6 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
-    # ---------------- LOAD MYKI TRANSACTION HISTORY ----------------
     def load_myki_history():
         for widget in history_frame.winfo_children():
             widget.destroy()
