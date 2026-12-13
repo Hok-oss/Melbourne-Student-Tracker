@@ -224,13 +224,7 @@ class StudentTrackerApp:
             fg = "#222"
         ).pack(pady = 25)
         if tab_name == "Dashboard":
-            tk.Label(
-                self.dashboard_area,
-                text = "Manage your money and Myki expenses in one place.",
-                font = ("Helvetica", 15),
-                bg = "#f0f2f5",
-                fg = "#555"
-            ).pack()
+            self.show_dashboard_summary()
     def open_register_view(self):
         for widget in self.main_area.winfo_children():
             widget.destroy()
