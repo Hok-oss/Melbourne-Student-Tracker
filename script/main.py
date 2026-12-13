@@ -138,6 +138,15 @@ class StudentTrackerApp:
             text = "Password:").pack()
         self.password_entry = tk.Entry(self.main_area, show = "*")
         self.password_entry.pack()
+        tk.Label(
+            self.main_area,
+            text = "Confirm Password:"
+        ).pack()
+        self.confirm_password_entry = tk.Entry(
+            self.main_area,
+            show = "*"
+        )
+        self.confirm_password_entry.pack()
         tk.Button(
             self.main_area,
             text = "Create Account",
