@@ -124,3 +124,19 @@ def show_budget_page(parent, user_id):
         "University",
         "Other"
     ]
+    title_label = tk.Label(
+        main_frame,
+        text="Monthly Budget Planner",
+        font=("Arial", 22, "bold"),
+        bg="#f0f2f5",
+        fg="#2c3e50"
+    )
+    title_label.pack(anchor="w", pady=(0, 5))
+    subtitle = tk.Label(
+        main_frame,
+        text="Manage your monthly spending limits and track your expenses.",
+        font=("Arial", 10),
+        bg="#f0f2f5",
+        fg="#7f8c8d"
+    )
+    subtitle.pack(anchor="w", pady=(0, 15))
