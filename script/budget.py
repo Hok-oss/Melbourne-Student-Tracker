@@ -270,5 +270,28 @@ def show_budget_page(parent, user_id):
     tree.configure(yscrollcommand=scrollbar.set)
     tree.pack(side="left", fill="both", expand=True)
     scrollbar.pack(side="right", fill="y")
-
-    
+    progress_frame = tk.LabelFrame(
+        main_frame,
+        text="Selected Budget Progress",
+        font=("Arial", 10, "bold"),
+        bg="white",
+        padx=12,
+        pady=8
+    )
+    progress_frame.pack(fill="x", pady=5)
+    progress_text = tk.Label(
+        progress_frame,
+        text="Select a budget to view its progress.",
+        font=("Arial", 10),
+        bg="white",
+        fg="#34495e"
+    )
+    progress_text.pack(anchor="w")
+    progress_bar = ttk.Progressbar(
+        progress_frame,
+        orient="horizontal",
+        length=400,
+        mode="determinate",
+        maximum=100
+    )
+    progress_bar.pack(fill="x", pady=8)
