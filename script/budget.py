@@ -107,3 +107,20 @@ def delete_budget(user_id, budget_id):
         return False
     finally:
         conn.close()
+def show_budget_page(parent, user_id):
+    for widget in parent.winfo_children():
+        widget.destroy()
+    main_frame = tk.Frame(parent, bg="#f0f2f5")
+    main_frame.pack(fill="both", expand=True, padx=20, pady=15)
+    current_period = datetime.today().strftime("%Y-%m")
+    period_var = tk.StringVar(value=current_period)
+    categories = [
+        "Food",
+        "Groceries",
+        "Rent",
+        "Transport",
+        "Shopping",
+        "Entertainment",
+        "University",
+        "Other"
+    ]
