@@ -204,3 +204,72 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
+        def load_myki_history():
+            for widget in history_frame.winfo_children():
+                widget.destroy()
+            conn = connect_db()
+            cur = conn.cursor()
+            try:
+                cur.execute(
+                    """SELECT card_name, activity_type, amount, date
+                    FROM myki_history
+                    WHERE myki_id IN (
+                    SELECT myki_id
+                    FROM myki_cards
+                    WHERE user_id = ?
+                    )
+                    ORDER BY history_id DESC""",
+                    (user_id,)
+                )
+                transactions = cur.fetchall()
+                if not transactions:
+                    tk.Label(
+                        history_frame,
+                        text="No transactions yet.",
+                        font=("Helvetica", 12),
+                    bg="#f0f2f5",
+                    fg="#777"
+                ).pack(pady=10)
+
+            for card_name, activity_type, amount, date in transactions:
+
+                transaction_frame = tk.Frame(
+                    history_frame,
+                    bg="white",
+                    padx=15,
+                    pady=12,
+                    highlightbackground="#ddd",
+                    highlightthickness=1
+                )
+
+                transaction_frame.pack(fill="x", pady=5)
+
+                tk.Label(
+                    transaction_frame,
+                    text=card_name,
+                    font=("Helvetica", 13, "bold"),
+                    bg="white",
+                    fg="#222"
+                ).pack(anchor="w")
+
+                tk.Label(
+                    transaction_frame,
+                    text=f"{activity_type} | ${amount:.2f}",
+                    font=("Helvetica", 12),
+                    bg="white",
+                    fg="#16a085"
+                ).pack(anchor="w")
+
+                tk.Label(
+                    transaction_frame,
+                    text=date,
+                    font=("Helvetica", 10),
+                    bg="white",
+                    fg="#777"
+                ).pack(anchor="w")
+
+        except Exception as error:
+            messagebox.showerror("Database Error", str(error))
+
+        finally:
+            conn.close()
