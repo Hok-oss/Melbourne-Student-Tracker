@@ -184,7 +184,6 @@ def show_budget_page(parent, user_id):
         padx=12,
         pady=10
     )
-
     form_frame.pack(fill="x", pady=12)
     # Category
     tk.Label(
@@ -226,5 +225,50 @@ def show_budget_page(parent, user_id):
         font=("Arial", 10)
     )
     period_entry.grid(row=0, column=5, padx=5, pady=8)
+    table_frame = tk.LabelFrame(
+        main_frame,
+        text="Your Monthly Budgets",
+        font=("Arial", 11, "bold"),
+        bg="white",
+        padx=10,
+        pady=10
+    )
+    table_frame.pack(fill="both", expand=True, pady=10)
+    columns = (
+        "ID",
+        "Category",
+        "Budget",
+        "Spent",
+        "Remaining",
+        "Progress"
+    )
+    tree = ttk.Treeview(
+        table_frame,
+        columns=columns,
+        show="headings",
+        height=8
+    )
+    tree.heading("ID", text="ID")
+    tree.heading("Category", text="Category")
+    tree.heading("Budget", text="Budget Limit")
+    tree.heading("Spent", text="Actual Spent")
+    tree.heading("Remaining", text="Remaining")
+    tree.heading("Progress", text="Used (%)")
+
+    tree.column("ID", width=45, anchor="center")
+    tree.column("Category", width=130, anchor="center")
+    tree.column("Budget", width=110, anchor="center")
+    tree.column("Spent", width=110, anchor="center")
+    tree.column("Remaining", width=110, anchor="center")
+    tree.column("Progress", width=90, anchor="center")
+
+    scrollbar = ttk.Scrollbar(
+        table_frame,
+        orient="vertical",
+        command=tree.yview
+    )
+    tree.configure(yscrollcommand=scrollbar.set)
+    tree.pack(side="left", fill="both", expand=True)
+    scrollbar.pack(side="right", fill="y")
 
     
