@@ -267,9 +267,7 @@ def show_myki_page(parent, user_id):
                     bg="white",
                     fg="#777"
                 ).pack(anchor="w")
-
         except Exception as error:
             messagebox.showerror("Database Error", str(error))
-
         finally:
             conn.close()
