@@ -3,9 +3,12 @@ from tkinter import ttk, messagebox, filedialog
 import sqlite3
 import csv
 from datetime import datetime
+
 from database import connect_db
-from matplotlib.figure import figure
-from matplotlib.backends.backend_tkagg import FigureCanvasTKAgg
+
+from matplotlib.figure import Figure
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+
 def get_monthly_summary(user_id, period):
     conn = connect_db()
     cur = conn.cursor()
@@ -477,3 +480,36 @@ def show_reports_page(parent, user_id):
                 "Export Error",
                 f"Could not export report:\n{error}"
             )
+    button_frame = tk.Frame(
+        main_frame,
+        bg="#f0f2f5"
+    )
+    button_frame.pack(
+        fill="x",
+        pady=8
+    )
+    tk.Button(
+        button_frame,
+        text="Generate Report",
+        command=refresh_reports,
+        bg="#3498db",
+        fg="white",
+        font=("Arial", 10, "bold"),
+        padx=12
+    ).pack(
+        side="left",
+        padx=5
+    )
+    tk.Button(
+        button_frame,
+        text="Export CSV",
+        command=export_report,
+        bg="#27ae60",
+        fg="white",
+        font=("Arial", 10, "bold"),
+        padx=12
+    ).pack(
+        side="left",
+        padx=5
+    )
+    refresh_reports()
