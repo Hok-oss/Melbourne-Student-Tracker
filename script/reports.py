@@ -202,3 +202,12 @@ def show_reports_page(parent, user_id):
         "Remaining Balance",
         "#2980b9"
     )
+    chart_frame = tk.Frame(
+        main_frame,
+        bg="#f0f2f5"
+    )
+    chart_frame.pack(
+        fill="both",
+        expand=True,
+        pady=8
+    )
