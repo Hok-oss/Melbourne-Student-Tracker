@@ -32,7 +32,7 @@ def show_myki_page(parent, user_id):
         anchor="nw"
     )
     canvas.bind(
-        "<Configure=",
+        "<Configure>",
         lambda event: canvas.itemconfig(
             content_window,
             width = event.width
