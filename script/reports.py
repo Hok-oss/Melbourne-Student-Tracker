@@ -337,3 +337,45 @@ def show_reports_page(parent, user_id):
             linestyle="--",
             alpha=0.3
         )
+        pie_ax = figure.add_subplot(122)
+        if category_data:
+            labels = [
+                row[0] for row in category_data
+            ]
+            amounts = [
+                float(row[1]) for row in category_data
+            ]
+            pie_ax.pie(
+                amounts,
+                labels=labels,
+                autopct="%1.1f%%",
+                startangle=90
+            )
+            pie_ax.set_title(
+                "Spending by Category",
+                fontsize=11,
+                fontweight="bold"
+            )
+        else:
+            pie_ax.text(
+                0.5,
+                0.5,
+                "No expense data",
+                horizontalalignment="center",
+                verticalalignment="center"
+            )
+            pie_ax.set_title(
+                "Spending by Category"
+            )
+        figure.tight_layout()
+        canvas = FigureCanvasTkAgg(
+            figure,
+            master=chart_frame
+        )
+
+        canvas.draw()
+
+        canvas.get_tk_widget().pack(
+            fill="both",
+            expand=True
+        )
