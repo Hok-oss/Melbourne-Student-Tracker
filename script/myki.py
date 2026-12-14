@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from datetime import datetime
 from database import connect_db
-
 def show_myki_page(parent, user_id):
     card_lookup = {}
     container = tk.Frame(parent, bg="#f0f2f5")
@@ -27,10 +26,17 @@ def show_myki_page(parent, user_id):
             scrollregion=canvas.bbox("all")
         )
     )
-    canvas.create_window(
+    content_window = canvas.create_window(
         (0, 0),
         window=content_frame,
         anchor="nw"
+    )
+    canvas.bind(
+        "<Configure=",
+        lambda event: canvas.itemconfig(
+            content_window,
+            width = event.width
+        )
     )
     canvas.configure(
         yscrollcommand=scrollbar.set
@@ -305,14 +311,14 @@ def show_myki_page(parent, user_id):
             conn.close()
     # ---------------- MYKI PAGE UI ----------------
     tk.Label(
-        parent,
+        content_frame,
         text="Myki Tracker",
         font=("Helvetica", 24, "bold"),
         bg="#f0f2f5",
         fg="#222"
     ).pack(pady=20)
     balance_card = tk.Frame(
-        parent,
+        content_frame,
         bg="#2c3e50",
         padx=30,
         pady=25
@@ -334,31 +340,31 @@ def show_myki_page(parent, user_id):
     )
     balance_label.pack(pady=10)
     tk.Label(
-        parent,
+        content_frame,
         text="My Saved Myki Cards",
         font=("Helvetica", 16, "bold"),
         bg="#f0f2f5",
         fg="#222"
     ).pack(pady=15)
     cards_frame = tk.Frame(
-        parent,
+        content_frame,
         bg="#f0f2f5"
     )
     cards_frame.pack(fill="x", padx=20)
     tk.Label(
-        parent,
+        content_frame,
         text="Myki Card Name",
         font=("Helvetica", 12, "bold"),
         bg="#f0f2f5"
     ).pack(pady=(20, 5))
     card_entry = tk.Entry(
-        parent,
+        content_frame,
         font=("Helvetica", 14),
         width=25
     )
     card_entry.pack(pady=5, ipady=5)
     tk.Button(
-        parent,
+        content_frame,
         text="Add Myki Card",
         command=handle_add_card,
         font=("Helvetica", 12, "bold"),
@@ -369,32 +375,32 @@ def show_myki_page(parent, user_id):
         cursor="hand2"
     ).pack(pady=15)
     tk.Label(
-        parent,
+        content_frame,
         text="Select Myki Card",
         font=("Helvetica", 12, "bold"),
         bg="#f0f2f5"
     ).pack(pady=(10, 5))
     card_dropdown = ttk.Combobox(
-        parent,
+        content_frame,
         font=("Helvetica", 12),
         width=25,
         state="readonly"
     )
     card_dropdown.pack(pady=5)
     tk.Label(
-        parent,
+        content_frame,
         text="Top Up Amount ($)",
         font=("Helvetica", 12, "bold"),
         bg="#f0f2f5"
     ).pack(pady=(10, 5))
     top_up_entry = tk.Entry(
-        parent,
+        content_frame,
         font=("Helvetica", 14),
         width=25
     )
     top_up_entry.pack(pady=5, ipady=5)
     tk.Button(
-        parent,
+        content_frame,
         text="Top Up",
         command=handle_top_up,
         font=("Helvetica", 14, "bold"),
@@ -405,14 +411,14 @@ def show_myki_page(parent, user_id):
         cursor="hand2"
     ).pack(pady=15)
     tk.Label(
-        parent,
+        content_frame,
         text="Myki Transaction History",
         font=("Helvetica", 16, "bold"),
         bg="#f0f2f5",
         fg="#222"
     ).pack(pady=15)
     history_frame = tk.Frame(
-        parent,
+        content_frame,
         bg="#f0f2f5"
     )
     history_frame.pack(fill="x", padx=20)
