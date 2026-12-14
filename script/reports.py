@@ -6,3 +6,87 @@ from datetime import datetime
 from database import connect_db
 from matplotlib.figure import figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTKAgg
+def get_monthly_summary(user_id, period):
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            SELECT
+                COALESCE(SUM(
+                    CASE
+                        WHEN transaction_type = 'Income'
+                        THEN amount ELSE 0
+                    END
+                ), 0),
+
+                COALESCE(SUM(
+                    CASE
+                        WHEN transaction_type = 'Expense'
+                        THEN amount ELSE 0
+                    END
+                ), 0)
+            FROM transactions
+            WHERE user_id = ?
+            AND substr(date, 1, 7) = ?
+        """, (user_id, period))
+        result = cur.fetchone()
+        income = float(result[0])
+        expenses = float(result[1])
+        return {
+            "income": income,
+            "expenses": expenses,
+            "remaining": income - expenses
+        }
+    except sqlite3.Error as error:
+        print("Monthly summary error:", error)
+        return {
+            "income": 0.0,
+            "expenses": 0.0,
+            "remaining": 0.0
+        }
+    finally:
+        conn.close()
+def get_category_spending(user_id, period):
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            SELECT
+                category,
+                COALESCE(SUM(amount), 0)
+            FROM transactions
+            WHERE user_id = ?
+            AND transaction_type = 'Expense'
+            AND substr(date, 1, 7) = ?
+            GROUP BY category
+            ORDER BY SUM(amount) DESC
+        """, (user_id, period))
+        return cur.fetchall()
+    except sqlite3.Error as error:
+        print("Category spending error:", error)
+        return []
+    finally:
+        conn.close()
+def get_monthly_transactions(user_id, period):
+    conn = connect_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            SELECT
+                transaction_id,
+                date,
+                category,
+                transaction_type,
+                amount,
+                description
+            FROM transactions
+            WHERE user_id = ?
+            AND substr(date, 1, 7) = ?
+            ORDER BY date DESC, transaction_id DESC
+        """, (user_id, period))
+        return cur.fetchall()
+    except sqlite3.Error as error:
+        print("Transaction history error:", error)
+        return []
+    finally:
+        conn.close()
