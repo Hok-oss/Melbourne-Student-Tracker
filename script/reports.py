@@ -107,3 +107,17 @@ def show_reports_page(parent, user_id):
     period_var = tk.StringVar(
         value=current_period
     )
+    tk.Label(
+        main_frame,
+        text="Financial Reports",
+        font=("Arial", 22, "bold"),
+        bg="#f0f2f5",
+        fg="#2c3e50"
+    ).pack(anchor="w")
+    tk.Label(
+        main_frame,
+        text="Analyse your monthly income and spending.",
+        font=("Arial", 10),
+        bg="#f0f2f5",
+        fg="#7f8c8d"
+    ).pack(anchor="w", pady=(3, 10))
