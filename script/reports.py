@@ -121,3 +121,24 @@ def show_reports_page(parent, user_id):
         bg="#f0f2f5",
         fg="#7f8c8d"
     ).pack(anchor="w", pady=(3, 10))
+    filter_frame = tk.Frame(
+        main_frame,
+        bg="#f0f2f5"
+    )
+    filter_frame.pack(
+        fill="x",
+        pady=8
+    )
+    tk.Label(
+        filter_frame,
+        text="Select Month (YYYY-MM):",
+        font=("Arial", 10, "bold"),
+        bg="#f0f2f5"
+    ).pack(side="left", padx=5)
+    period_entry = tk.Entry(
+        filter_frame,
+        textvariable=period_var,
+        width=12,
+        font=("Arial", 10)
+    )
+    period_entry.pack(side="left", padx=5)
