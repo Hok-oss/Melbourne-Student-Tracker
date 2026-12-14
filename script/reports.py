@@ -263,4 +263,59 @@ def show_reports_page(parent, user_id):
         side="right",
         fill="y"
     )
-    
+    def refresh_reports():
+        period = period_var.get().strip()
+        try:
+            datetime.strptime(period, "%Y-%m")
+        except ValueError:
+            messagebox.showerror(
+                "Invalid Month",
+                "Please enter the month using YYYY-MM."
+            )
+            return
+        summary = get_monthly_summary(
+            user_id,
+            period
+        )
+        income = summary["income"]
+        expenses = summary["expenses"]
+        remaining = summary["remaining"]
+        income_label.config(
+            text=f"${income:.2f}"
+        )
+        expenses_label.config(
+            text=f"${expenses:.2f}"
+        )
+        remaining_label.config(
+            text=f"${remaining:.2f}",
+            fg="#27ae60" if remaining >= 0 else "#e74c3c"
+        )
+        category_data = get_category_spending(
+            user_id,
+            period
+        )
+        transactions = get_monthly_transactions(
+            user_id,
+            period
+        )
+        for item in tree.get_children():
+            tree.delete(item)
+        for transaction in transactions:
+            tree.insert(
+                "",
+                "end",
+                values=(
+                    transaction[0],
+                    transaction[1],
+                    transaction[2],
+                    transaction[3],
+                    f"${float(transaction[4]):.2f}",
+                    transaction[5] or ""
+                )
+            )
+        for widget in chart_frame.winfo_children():
+            widget.destroy()
+        figure = Figure(
+            figsize=(9, 2.8),
+            dpi=100
+        )
