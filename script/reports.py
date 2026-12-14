@@ -4,6 +4,8 @@ import sqlite3
 import csv
 from datetime import datetime
 from database import connect_db
+from matplotlib.figure import figure
+from matplotlib.backends.backend_tkagg import FigureCanvasTKAgg
 def get_monthly_summary(user_id, period):
     conn = connect_db()
     cur = conn.cursor()
