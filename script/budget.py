@@ -1,9 +1,9 @@
-
 import tkinter as tk
 from tkinter import messagebox, ttk, simpledialog
 import sqlite3
 from datetime import datetime
 from database import connect_db
+from budget import show_budget_page
 def add_budget(user_id, category, budget_amount, period):
     conn = connect_db()
     cur = conn.cursor()
@@ -185,7 +185,6 @@ def show_budget_page(parent, user_id):
         pady=10
     )
     form_frame.pack(fill="x", pady=12)
-    # Category
     tk.Label(
         form_frame,
         text="Category:",
@@ -200,7 +199,6 @@ def show_budget_page(parent, user_id):
         width=18
     )
     category_box.grid(row=0, column=1, padx=5, pady=8)
-    # Amount
     tk.Label(
         form_frame,
         text="Budget Amount ($):",
@@ -212,7 +210,6 @@ def show_budget_page(parent, user_id):
         font=("Arial", 10)
     )
     amount_entry.grid(row=0, column=3, padx=5, pady=8)
-    # Period
     tk.Label(
         form_frame,
         text="Month (YYYY-MM):",
@@ -296,9 +293,7 @@ def show_budget_page(parent, user_id):
     )
     progress_bar.pack(fill="x", pady=8)
     def refresh_budgets():
-
         selected_period = period_var.get().strip()
-
         try:
             datetime.strptime(selected_period, "%Y-%m")
         except ValueError:
@@ -307,37 +302,27 @@ def show_budget_page(parent, user_id):
                 "Please enter the month in YYYY-MM format."
             )
             return
-
         for item in tree.get_children():
             tree.delete(item)
-
         budgets = get_budgets(user_id, selected_period)
-
         total_budget = 0
         total_spent = 0
-
         for budget in budgets:
-
             budget_id = budget[0]
             category = budget[1]
             budget_amount = float(budget[2])
-
             actual_spending = get_actual_spending(
                 user_id,
                 category,
                 selected_period
             )
-
             remaining = budget_amount - actual_spending
-
             if budget_amount > 0:
                 progress = (actual_spending / budget_amount) * 100
             else:
                 progress = 0
-
             total_budget += budget_amount
             total_spent += actual_spending
-
             tree.insert(
                 "",
                 "end",
@@ -350,24 +335,193 @@ def show_budget_page(parent, user_id):
                     f"{progress:.1f}%"
                 )
             )
-
         total_remaining = total_budget - total_spent
-
         total_budget_label.config(
             text=f"${total_budget:.2f}"
         )
-
         total_spent_label.config(
             text=f"${total_spent:.2f}"
         )
-
         remaining_label.config(
             text=f"${total_remaining:.2f}",
             fg="#27ae60" if total_remaining >= 0 else "#e74c3c"
         )
-
         progress_text.config(
             text="Select a budget to view its progress."
         )
-
         progress_bar["value"] = 0
+    def handle_add_budget():
+        category = category_var.get().strip()
+        amount_text = amount_entry.get().strip()
+        period = period_var.get().strip()
+        if not category:
+            messagebox.showwarning(
+                "Missing Category",
+                "Please select a budget category."
+            )
+            return
+        try:
+            budget_amount = float(amount_text)
+            if budget_amount <= 0:
+                raise ValueError
+        except ValueError:
+            messagebox.showerror(
+                "Invalid Amount",
+                "Please enter a valid amount greater than zero."
+            )
+            return
+        try:
+            datetime.strptime(period, "%Y-%m")
+        except ValueError:
+            messagebox.showerror(
+                "Invalid Month",
+                "Please use the format YYYY-MM."
+            )
+            return
+        success, message = add_budget(
+            user_id,
+            category,
+            budget_amount,
+            period
+        )
+        if success:
+            messagebox.showinfo("Success", message)
+            amount_entry.delete(0, tk.END)
+            category_box.set("")
+            refresh_budgets()
+        else:
+            messagebox.showerror("Error", message)
+    def handle_edit_budget():
+        selected_item = tree.selection()
+        if not selected_item:
+            messagebox.showwarning(
+                "No Selection",
+                "Please select a budget to edit."
+            )
+            return
+        item = tree.item(selected_item[0])
+        budget_id = int(item["values"][0])
+        old_amount = item["values"][2].replace("$", "")
+        new_amount = simpledialog.askfloat(
+            "Edit Budget",
+            "Enter the new budget amount:",
+            initialvalue=float(old_amount),
+            minvalue=0.01,
+            parent=main_frame
+        )
+        if new_amount is None:
+            return
+        success, message = update_budget(
+            user_id,
+            budget_id,
+            new_amount
+        )
+        if success:
+            messagebox.showinfo("Success", message)
+            refresh_budgets()
+        else:
+            messagebox.showerror("Error", message)
+    def handle_delete_budget():
+        selected_item = tree.selection()
+        if not selected_item:
+            messagebox.showwarning(
+                "No Selection",
+                "Please select a budget to delete."
+            )
+            return
+        item = tree.item(selected_item[0])
+        budget_id = int(item["values"][0])
+        confirm = messagebox.askyesno(
+            "Confirm Delete",
+            "Are you sure you want to delete this budget?"
+        )
+        if confirm:
+            success = delete_budget(user_id, budget_id)
+            if success:
+                messagebox.showinfo(
+                    "Success",
+                    "Budget deleted successfully!"
+                )
+                refresh_budgets()
+            else:
+                messagebox.showerror(
+                    "Error",
+                    "Could not delete this budget."
+                )
+    def show_selected_progress(event):
+        selected_item = tree.selection()
+        if not selected_item:
+            return
+        item = tree.item(selected_item[0])
+        values = item["values"]
+        category = values[1]
+        budget_amount = float(
+            values[2].replace("$", "")
+        )
+        actual_spending = float(
+            values[3].replace("$", "")
+        )
+        if budget_amount > 0:
+            progress = (actual_spending / budget_amount) * 100
+        else:
+            progress = 0
+        progress_bar["value"] = min(progress, 100)
+        progress_text.config(
+            text=(
+                f"{category}: ${actual_spending:.2f} spent "
+                f"out of ${budget_amount:.2f} "
+                f"({progress:.1f}% used)"
+            )
+        )
+        if progress >= 100:
+            progress_text.config(fg="#e74c3c")
+        elif progress >= 80:
+            progress_text.config(fg="#e67e22")
+        else:
+            progress_text.config(fg="#27ae60")
+    tree.bind(
+        "<<TreeviewSelect>>",
+        show_selected_progress
+    )
+    button_frame = tk.Frame(
+        main_frame,
+        bg="#f0f2f5"
+    )
+    button_frame.pack(fill="x", pady=8)
+    tk.Button(
+        button_frame,
+        text="Add Budget",
+        command=handle_add_budget,
+        bg="#27ae60",
+        fg="white",
+        font=("Arial", 10, "bold"),
+        padx=12
+    ).pack(side="left", padx=5)
+    tk.Button(
+        button_frame,
+        text="Edit Budget",
+        command=handle_edit_budget,
+        bg="#3498db",
+        fg="white",
+        font=("Arial", 10, "bold"),
+        padx=12
+    ).pack(side="left", padx=5)
+    tk.Button(
+        button_frame,
+        text="Delete Budget",
+        command=handle_delete_budget,
+        bg="#e74c3c",
+        fg="white",
+        font=("Arial", 10, "bold"),
+        padx=12
+    ).pack(side="left", padx=5)
+    tk.Button(
+        button_frame,
+        text="Refresh",
+        command=refresh_budgets,
+        bg="#34495e",
+        fg="white",
+        font=("Arial", 10, "bold"),
+        padx=12
+    ).pack(side="left", padx=5)
+    refresh_budgets()
