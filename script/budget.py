@@ -492,7 +492,7 @@ def show_budget_page(parent, user_id):
         text="Add Budget",
         command=handle_add_budget,
         bg="#27ae60",
-        fg="white",
+        fg="black",
         font=("Arial", 10, "bold"),
         padx=12
     ).pack(side="left", padx=5)
@@ -501,7 +501,7 @@ def show_budget_page(parent, user_id):
         text="Edit Budget",
         command=handle_edit_budget,
         bg="#3498db",
-        fg="white",
+        fg="black",
         font=("Arial", 10, "bold"),
         padx=12
     ).pack(side="left", padx=5)
@@ -510,7 +510,7 @@ def show_budget_page(parent, user_id):
         text="Delete Budget",
         command=handle_delete_budget,
         bg="#e74c3c",
-        fg="white",
+        fg="black",
         font=("Arial", 10, "bold"),
         padx=12
     ).pack(side="left", padx=5)
@@ -519,7 +519,7 @@ def show_budget_page(parent, user_id):
         text="Refresh",
         command=refresh_budgets,
         bg="#34495e",
-        fg="white",
+        fg="black",
         font=("Arial", 10, "bold"),
         padx=12
     ).pack(side="left", padx=5)

@@ -5,6 +5,45 @@ from database import connect_db
 
 def show_myki_page(parent, user_id):
     card_lookup = {}
+    container = tk.Frame(parent, bg="#f0f2f5")
+    container.pack(fill="both", expand=True)
+    canvas = tk.Canvas(
+        container,
+        bg="#f0f2f5",
+        highlightthickness=0
+    )
+    scrollbar = ttk.Scrollbar(
+        container,
+        orient="vertical",
+        command=canvas.yview
+    )
+    content_frame = tk.Frame(
+        canvas,
+        bg="#f0f2f5"
+    )
+    content_frame.bind(
+        "<Configure>",
+        lambda event: canvas.configure(
+            scrollregion=canvas.bbox("all")
+        )
+    )
+    canvas.create_window(
+        (0, 0),
+        window=content_frame,
+        anchor="nw"
+    )
+    canvas.configure(
+        yscrollcommand=scrollbar.set
+    )
+    canvas.pack(
+        side="left",
+        fill="both",
+        expand=True
+    )
+    scrollbar.pack(
+        side="right",
+        fill="y"
+    )
     def get_total_balance():
         conn = connect_db()
         cur = conn.cursor()
