@@ -211,3 +211,56 @@ def show_reports_page(parent, user_id):
         expand=True,
         pady=8
     )
+    table_frame = tk.LabelFrame(
+        main_frame,
+        text="Monthly Transaction History",
+        font=("Arial", 10, "bold"),
+        bg="white",
+        padx=8,
+        pady=8
+    )
+    table_frame.pack(
+        fill="both",
+        expand=True,
+        pady=5
+    )
+    columns = (
+        "ID",
+        "Date",
+        "Category",
+        "Type",
+        "Amount",
+        "Description"
+    )
+    tree = ttk.Treeview(
+        table_frame,
+        columns=columns,
+        show="headings",
+        height=5
+    )
+    for column in columns:
+        tree.heading(column, text=column)
+    tree.column("ID", width=45, anchor="center")
+    tree.column("Date", width=90, anchor="center")
+    tree.column("Category", width=110, anchor="center")
+    tree.column("Type", width=85, anchor="center")
+    tree.column("Amount", width=100, anchor="center")
+    tree.column("Description", width=180, anchor="w")
+    scrollbar = ttk.Scrollbar(
+        table_frame,
+        orient="vertical",
+        command=tree.yview
+    )
+    tree.configure(
+        yscrollcommand=scrollbar.set
+    )
+    tree.pack(
+        side="left",
+        fill="both",
+        expand=True
+    )
+    scrollbar.pack(
+        side="right",
+        fill="y"
+    )
+    
