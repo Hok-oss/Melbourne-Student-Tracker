@@ -4,6 +4,7 @@ from database import create_tables, register_user, login_user, connect_db
 from expenses import show_expenses_page
 from myki import show_myki_page
 from reports import show_reports_page
+from budget import show_budget_page
 class StudentTrackerApp:
     def __init__(self,root):
         self.root = root
@@ -212,6 +213,12 @@ class StudentTrackerApp:
             return
         elif tab_name == "Reports":
             show_reports_page(
+                self.dashboard_area,
+                self.current_user_id
+            )
+            return
+        if tab_name == "Budget":
+            show_budget_page(
                 self.dashboard_area,
                 self.current_user_id
             )
