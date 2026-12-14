@@ -507,7 +507,7 @@ def show_myki_page(parent, user_id):
         command=handle_travel_expense,
         font=("Helvetica", 12, "bold"),
         bg="#e74c3c",
-        fg="white",
+        fg="black",
         padx=20,
         pady=10,
         cursor="hand2"
