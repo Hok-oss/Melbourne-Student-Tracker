@@ -173,6 +173,85 @@ def show_myki_page(parent, user_id):
             messagebox.showerror("Database Error", str(error))
         finally:
             conn.close()
+    def handle_travel_expense():
+        selected_card = card_dropdown.get()
+        raw_amount = travel_entry.get().strip()
+        if not selected_card or not raw_amount:
+            messagebox.showerror(
+                "Error",
+                "Please select a card and enter a travel amount."
+            )
+            return
+        try:
+            amount = float(raw_amount)
+            if amount <= 0:
+                raise ValueError
+        except ValueError:
+            messagebox.showerror(
+                "Error",
+                "Please enter a valid amount greater than zero."
+            )
+            return
+        myki_id = card_lookup.get(selected_card)
+        if myki_id is None:
+            messagebox.showerror(
+                "Error",
+                "Please select a valid Myki card."
+            )
+            return
+        conn = connect_db()
+        cur = conn.cursor()
+        try:
+            cur.execute(
+                """
+                SELECT card_name, current_balance
+                FROM myki_cards
+                WHERE myki_id = ? AND user_id = ?
+                """,
+                (myki_id, user_id)
+            )
+            row = cur.fetchone()
+            if row is None:
+                messagebox.showerror("Error", "Myki card not found.")
+                return
+            card_name, current_balance = row
+            if amount > current_balance:
+                messagebox.showerror(
+                    "Insufficient Balance",
+                    "You do not have enough Myki balance."
+                )
+                return
+            now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            cur.execute(
+                """
+                UPDATE myki_cards
+                SET current_balance = current_balance - ?
+                WHERE myki_id = ? AND user_id = ?
+                """,
+                (amount, myki_id, user_id)
+            )
+            cur.execute(
+                """
+                INSERT INTO myki_history
+                (myki_id, card_name, amount, activity_type, date)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (myki_id, card_name, amount, "Travel", now)
+            )
+            conn.commit()
+            messagebox.showinfo(
+                "Success",
+                f"${amount:.2f} deducted from {card_name}!"
+            )
+            travel_entry.delete(0, tk.END)
+            load_myki_cards()
+            update_balance_display()
+            load_myki_history()
+        except Exception as error:
+            conn.rollback()
+            messagebox.showerror("Database Error", str(error))
+        finally:
+            conn.close()
     def load_card_options():
         card_lookup.clear()
         conn = connect_db()
@@ -407,6 +486,29 @@ def show_myki_page(parent, user_id):
         bg="#3498db",
         fg="black",
         padx=30,
+        pady=10,
+        cursor="hand2"
+    ).pack(pady=15)
+    tk.Label(
+        content_frame,
+        text="Travel Expense Amount ($)",
+        font=("Helvetica", 12, "bold"),
+        bg="#f0f2f5"
+    ).pack(pady=(15, 5))
+    travel_entry = tk.Entry(
+        content_frame,
+        font=("Helvetica", 14),
+        width=25
+    )
+    travel_entry.pack(pady=5, ipady=5)
+    tk.Button(
+        content_frame,
+        text="Deduct Travel Expense",
+        command=handle_travel_expense,
+        font=("Helvetica", 12, "bold"),
+        bg="#e74c3c",
+        fg="white",
+        padx=20,
         pady=10,
         cursor="hand2"
     ).pack(pady=15)
