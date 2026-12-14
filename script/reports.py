@@ -319,3 +319,21 @@ def show_reports_page(parent, user_id):
             figsize=(9, 2.8),
             dpi=100
         )
+        bar_ax = figure.add_subplot(121)
+        bar_ax.bar(
+            ["Income", "Expenses"],
+            [income, expenses],
+            color=["#27ae60", "#e67e22"],
+            width=0.5
+        )
+        bar_ax.set_title(
+            "Income vs Expenses",
+            fontsize=11,
+            fontweight="bold"
+        )
+        bar_ax.set_ylabel("Amount ($)")
+        bar_ax.grid(
+            axis="y",
+            linestyle="--",
+            alpha=0.3
+        )
