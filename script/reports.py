@@ -379,3 +379,101 @@ def show_reports_page(parent, user_id):
             fill="both",
             expand=True
         )
+    def export_report():
+        period = period_var.get().strip()
+        try:
+            datetime.strptime(period, "%Y-%m")
+        except ValueError:
+            messagebox.showerror(
+                "Invalid Month",
+                "Please enter the month using YYYY-MM."
+            )
+            return
+        summary = get_monthly_summary(
+            user_id,
+            period
+        )
+        category_data = get_category_spending(
+            user_id,
+            period
+        )
+        transactions = get_monthly_transactions(
+            user_id,
+            period
+        )
+        file_path = filedialog.asksaveasfilename(
+            defaultextension=".csv",
+            filetypes=[
+                ("CSV files", "*.csv")
+            ],
+            initialfile=f"financial_report_{period}.csv"
+        )
+        if not file_path:
+            return
+        try:
+            with open(
+                file_path,
+                "w",
+                newline="",
+                encoding="utf-8-sig"
+            ) as file:
+                writer = csv.writer(file)
+                writer.writerow([
+                    "Melbourne Student Tracker Financial Report"
+                ])
+                writer.writerow([
+                    "Report Month",
+                    period
+                ])
+                writer.writerow([])
+                writer.writerow([
+                    "Financial Summary"
+                ])
+                writer.writerow([
+                    "Total Income",
+                    summary["income"]
+                ])
+                writer.writerow([
+                    "Total Expenses",
+                    summary["expenses"]
+                ])
+                writer.writerow([
+                    "Remaining Balance",
+                    summary["remaining"]
+                ])
+                writer.writerow([])
+                writer.writerow([
+                    "Spending by Category"
+                ])
+                writer.writerow([
+                    "Category",
+                    "Amount"
+                ])
+                for category, amount in category_data:
+                    writer.writerow([
+                        category,
+                        amount
+                    ])
+                writer.writerow([])
+                writer.writerow([
+                    "Transaction History"
+                ])
+                writer.writerow([
+                    "Transaction ID",
+                    "Date",
+                    "Category",
+                    "Type",
+                    "Amount",
+                    "Description"
+                ])
+                for transaction in transactions:
+                    writer.writerow(transaction)
+            messagebox.showinfo(
+                "Export Successful",
+                "Your financial report was exported successfully!"
+            )
+        except (OSError, csv.Error) as error:
+            messagebox.showerror(
+                "Export Error",
+                f"Could not export report:\n{error}"
+            )
