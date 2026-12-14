@@ -19,3 +19,9 @@ def show_dashboard_page(parent, user_id):
             WHERE user_id = ?
         """, (user_id,))
         total_income, total_expenses = cur.fetchone()
+        cur.execute("""
+            SELECT COALESCE(SUM(current_balance), 0)
+            FROM myki_cards
+            WHERE user_id = ?
+        """, (user_id,))
+        myki_balance = cur.fetchone()[0]
