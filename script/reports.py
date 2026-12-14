@@ -142,3 +142,63 @@ def show_reports_page(parent, user_id):
         font=("Arial", 10)
     )
     period_entry.pack(side="left", padx=5)
+    summary_frame = tk.Frame(
+        main_frame,
+        bg="#f0f2f5"
+    )
+    summary_frame.pack(
+        fill="x",
+        pady=8
+    )
+    def create_summary_card(parent, title, color):
+        card = tk.Frame(
+            parent,
+            bg="white",
+            highlightbackground="#dfe4ea",
+            highlightthickness=1
+        )
+        card.pack(
+            side="left",
+            fill="both",
+            expand=True,
+            padx=5
+        )
+        tk.Label(
+            card,
+            text=title,
+            font=("Arial", 10),
+            bg="white",
+            fg="#7f8c8d"
+        ).pack(
+            anchor="w",
+            padx=12,
+            pady=(10, 3)
+        )
+        value_label = tk.Label(
+            card,
+            text="$0.00",
+            font=("Arial", 18, "bold"),
+            bg="white",
+            fg=color
+        )
+        value_label.pack(
+            anchor="w",
+            padx=12,
+            pady=(0, 10)
+        )
+        return value_label
+    income_label = create_summary_card(
+        summary_frame,
+        "Total Income",
+        "#27ae60"
+    )
+    expenses_label = create_summary_card(
+        summary_frame,
+        "Total Expenses",
+        "#e67e22"
+    )
+    remaining_label = create_summary_card(
+        summary_frame,
+        "Remaining Balance",
+        "#2980b9"
+    )
