@@ -90,3 +90,20 @@ def get_monthly_transactions(user_id, period):
         return []
     finally:
         conn.close()
+def show_reports_page(parent, user_id):
+    for widget in parent.winfo_children():
+        widget.destroy()
+    main_frame = tk.Frame(
+        parent,
+        bg="#f0f2f5"
+    )
+    main_frame.pack(
+        fill="both",
+        expand=True,
+        padx=15,
+        pady=12
+    )
+    current_period = datetime.today().strftime("%Y-%m")
+    period_var = tk.StringVar(
+        value=current_period
+    )
