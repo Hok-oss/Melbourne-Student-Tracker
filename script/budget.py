@@ -3,7 +3,6 @@ from tkinter import messagebox, ttk, simpledialog
 import sqlite3
 from datetime import datetime
 from database import connect_db
-from budget import show_budget_page
 def add_budget(user_id, category, budget_amount, period):
     conn = connect_db()
     cur = conn.cursor()

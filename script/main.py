@@ -203,38 +203,34 @@ class StudentTrackerApp:
                 fg="#777"
             ).pack(pady=10)
 
-def switch_tab(self, tab_name):
-    for widget in self.dashboard_area.winfo_children():
-        widget.destroy()
-    if tab_name == "Dashboard":
-        show_dashboard_page(
-            self.dashboard_area,
-            self.current_user_id
-        )
-        return
-    elif tab_name == "Expenses":
-        show_expenses_page(
-            self.dashboard_area,
-            self.current_user_id
-        )
-        return
-    elif tab_name == "Myki":
-        show_myki_page(
-            self.dashboard_area,
-            self.current_user_id
-        )
-        return
-    elif tab_name == "Budget":
-        show_budget_page(
-            self.dashboard_area,
-            self.current_user_id
-        )
-        return
-    elif tab_name == "Reports":
-        show_reports_page(
-            self.dashboard_area,
-            self.current_user_id
-        )
+    def switch_tab(self, tab_name):
+        for widget in self.dashboard_area.winfo_children():
+            widget.destroy()
+        if tab_name == "Dashboard":
+            show_dashboard_page(
+                self.dashboard_area,
+                self.current_user_id
+            )
+        elif tab_name == "Expenses":
+            show_expenses_page(
+                self.dashboard_area,
+                self.current_user_id
+            )
+        elif tab_name == "Myki":
+            show_myki_page(
+                self.dashboard_area,
+                self.current_user_id
+            )
+        elif tab_name == "Budget":
+            show_budget_page(
+                self.dashboard_area,
+                self.current_user_id
+            )
+        elif tab_name == "Reports":
+            show_reports_page(
+                self.dashboard_area,
+                self.current_user_id
+            )
         return
         titles = {
             "Dashboard": "Welcome to your Dashboard",
