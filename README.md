@@ -241,7 +241,7 @@ An overview of recorded income, expenses, remaining balance and Myki card balanc
 
 Manage income and expenses through categorised financial transactions.
 
-![Expenses Tracker](assets/expenses.png)
+![Expenses Tracker](assets/expense.png)
 
 ### Myki Card Management
 
@@ -259,7 +259,7 @@ Set spending limits and compare budget allocations against actual expenses.
 
 Review financial information through visual reports and data exports.
 
-![Financial Reports](assets/reports.png)
+![Financial Reports](assets/report.png)
 
 ---
 
