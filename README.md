@@ -150,7 +150,7 @@ The database is initialised through `database.py` when the application starts.
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone <https://github.com/Hok-oss/Melbourne-Student-Tracker.git>
 ```
 
 ### 2. Navigate to the project directory
