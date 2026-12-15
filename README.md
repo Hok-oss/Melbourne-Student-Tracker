@@ -150,7 +150,7 @@ The database is initialised through `database.py` when the application starts.
 ### 1. Clone the repository
 
 ```bash
-git clone <https://github.com/Hok-oss/Melbourne-Student-Tracker.git>
+git clone https://github.com/Hok-oss/Melbourne-Student-Tracker.git
 ```
 
 ### 2. Navigate to the project directory
@@ -195,19 +195,17 @@ The application will initialise its SQLite database when the database setup func
 
 ## Screenshots
 
-Screenshots of the application's main interfaces will be added here.
-
 | Dashboard | Expenses Tracker |
 |---|---|
-| Add dashboard screenshot | Add expenses screenshot |
+| ![Dashboard](assets/dashboard.png) | ![Expenses Tracker](assets/expense.png) |
 
 | Myki Tracker | Budget Planner |
 |---|---|
-| Add Myki screenshot | Add budget screenshot |
+| ![Myki Tracker](assets/myki.png) | ![Budget Planner](assets/budget.png) |
 
 | Financial Reports |
 |---|
-| Add reports screenshot |
+| ![Financial Reports](assets/report.png) |
 
 ## Development Objectives
 
