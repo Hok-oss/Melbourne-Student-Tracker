@@ -92,6 +92,20 @@ The application follows a modular structure, separating its main features into i
 ```text
 Melbourne-Student-Tracker/
 │
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+│
+├── assets/
+│   ├── budget.png
+│   ├── dashboard.png
+│   ├── expense.png
+│   ├── myki.png
+│   └── report.png
+│
+├── database/
+│   └── tracker.db
+│
 ├── script/
 │   ├── main.py
 │   ├── database.py
@@ -101,12 +115,10 @@ Melbourne-Student-Tracker/
 │   ├── budget.py
 │   └── reports.py
 │
-├── database/
-│   └── tracker.db
-│
-├── assets/
+├── tests/
 │
 ├── .gitignore
+├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
