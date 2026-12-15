@@ -1,195 +1,106 @@
 # Melbourne Myki & Student Budget Tracker
 
-**A Desktop Personal Finance and Myki Expense Management Application for Melbourne Students**
+A Python desktop application designed to help Melbourne students manage their personal finances, track Myki card activity, and organise monthly budgets in one place.
 
-A modular desktop application developed using **Python, Tkinter, SQLite and Matplotlib** to help Melbourne students manage everyday finances, monitor Myki card balances, plan monthly budgets and analyse their spending through financial reports.
+Built with **Python, Tkinter, SQLite, and Matplotlib**, this project combines financial tracking with practical transport budgeting to help students better understand and manage their money.
 
 ---
 
 ## Overview
 
-Managing personal finances while studying in Melbourne can be challenging. Between accommodation, groceries, university expenses, public transport and everyday purchases, students need an organised way to manage their money and understand their spending habits.
+Managing money while studying can be challenging, especially when balancing rent, groceries, transport, university expenses, and other everyday costs.
 
-The **Melbourne Myki & Student Budget Tracker** addresses this challenge by bringing essential financial management features together in one desktop application.
+The Melbourne Myki & Student Budget Tracker provides a centralised desktop application where students can record income and expenses, monitor Myki balances, set spending limits, and review their financial activity.
 
-The application provides a centralised platform for recording income and expenses, managing multiple Myki cards, planning monthly budgets and reviewing financial activity through visual reports.
-
-Rather than relying on separate spreadsheets or applications, users can manage their everyday financial activities through a single, structured interface.
+The application uses a local SQLite database to store user information and financial records.
 
 ## Why I Built It
 
-I developed this project to address a practical problem faced by students: managing everyday expenses while balancing the cost of living and studying in Melbourne.
+I built this project to strengthen my Python programming and software development skills while creating something relevant to everyday student life in Melbourne.
 
-Rent, groceries, public transport and university-related expenses can quickly accumulate. I wanted to create an application that would make these financial activities easier to record, organise and monitor.
-
-Beyond solving a practical problem, this project allowed me to apply software development concepts through a real-world application.
-
-During development, I focused on building a modular software architecture, designing a relational database, implementing user authentication, managing financial records and introducing validation to ensure reliable financial operations.
-
-My objective was to develop more than a basic expense tracker. I wanted to create a functional desktop application that demonstrates how different software components can work together to solve an everyday problem.
+I wanted to go beyond simple beginner projects and develop an application that combines multiple practical features, including database management, user authentication, financial calculations, data visualisation, and a graphical user interface.
 
 ---
 
-## Key Features
+## Features
 
-### 01. User Authentication & Account Management
-
-Provides individual user accounts and authentication functionality.
-
+### 1. User Authentication
 - User registration and login.
 - Password hashing using PBKDF2-HMAC-SHA256.
-- Individual salts for password protection.
-- Constant-time password verification.
+- Individual password salts.
 - User-specific financial records.
-- Account-based data separation.
+- Input validation for account registration and login.
 
-### 02. Financial Dashboard
+### 2. Financial Dashboard
+- View total income and expenses.
+- Calculate remaining balance.
+- Monitor combined Myki card balances.
+- Display recent financial transactions.
+- Provide an overview of personal finances.
 
-Provides a centralised overview of the user's financial activity.
+### 3. Income and Expense Management
+- Add, view, and delete transactions.
+- Record both income and expenses.
+- Organise transactions using categories:
+  - Food
+  - Groceries
+  - Rent
+  - Transport
+  - Shopping
+  - Entertainment
+  - University
+  - Other
+- Record transaction descriptions and dates.
+- Validate transaction amounts before saving.
 
-- Displays total recorded income and expenses.
-- Automatically calculates the remaining financial balance.
-- Displays combined balances across registered Myki cards.
-- Shows recent financial transactions.
-- Provides navigation between application modules.
-
-### 03. Expense & Income Management
-
-Allows users to record, organise and manage everyday financial transactions.
-
-- Add income and expense transactions.
-- View existing financial records.
-- Delete selected transactions.
-- Categorise income and expenses.
-- Store transaction descriptions and dates.
-- Track everyday spending across multiple categories.
-
-**Supported expense categories:**
-
-| Category | Examples |
-|---|---|
-| Food | Meals and dining |
-| Groceries | Supermarket purchases |
-| Rent | Accommodation expenses |
-| Transport | Public transport and travel |
-| Shopping | Personal purchases |
-| Entertainment | Leisure activities |
-| University | Education-related expenses |
-| Other | Miscellaneous spending |
-
-### 04. Myki Card Management
-
-Provides a manual system for monitoring multiple Myki cards and recording public transport expenses.
-
+### 4. Myki Card Management
 - Add and manage multiple Myki cards.
-- Manually record Myki top-ups.
-- Record simulated public transport expenses.
-- Automatically deduct travel expenses from the selected card balance.
-- Validate available balances before processing deductions.
-- View individual Myki transaction histories.
-- Monitor combined balances across registered cards.
+- Manually record current card balances.
+- Record Myki top-ups.
+- Record simulated transport expenses.
+- Validate transactions against available card balances.
+- View Myki transaction history.
 
-**Myki integration disclaimer:** All Myki balances, top-ups and travel expenses are entered manually. The application does not connect to an official Myki API or retrieve live card information.
+**Note:** Myki balances and transactions are entered manually. This application does not connect to the official Myki system or use an official Myki API.
 
-### 05. Monthly Budget Planner
+### 5. Monthly Budget Management
+- Set monthly spending limits.
+- Allocate budgets to different expense categories.
+- Compare actual spending against allocated budgets.
+- Monitor remaining budget amounts.
+- Update budget allocations.
 
-Helps users establish spending limits and monitor their monthly expenses.
-
-- Create monthly budgets by expense category.
-- Set individual spending limits.
-- Compare allocated budgets against actual expenses.
-- Calculate remaining budget amounts.
-- Monitor spending across different categories.
-- Update and manage existing budget allocations.
-
-### 06. Financial Reports & Analytics
-
-Transforms financial records into visual information to help users understand their spending.
-
-- Generate financial summaries.
+### 6. Financial Reports and Analytics
+- Review income and expense summaries.
+- Analyse spending patterns.
 - Visualise financial information using Matplotlib.
-- Review recorded income and expenses.
-- Analyse spending across different categories.
-- Export financial records into CSV format.
-- Provide a clearer overview of personal financial activity.
+- Review transaction records.
+- Export financial records to CSV.
 
 ---
 
 ## Technical Highlights
 
-### Modular Software Architecture
-Application functionality is separated into dedicated Python modules. This improves code organisation, readability, maintainability and the ability to extend individual components.
-
-### Relational Database Management
-SQLite provides persistent data storage for user accounts, financial transactions, Myki cards, transaction histories and monthly budgets.
-
-### Secure Password Storage
-Passwords are processed using PBKDF2-HMAC-SHA256 with individual salts instead of being stored as plaintext. Password verification uses constant-time comparison.
-
-### User-Specific Data Management
-Financial records are associated with authenticated user accounts through `user_id`, supporting account-level data separation.
-
-### Input Validation
-User inputs, financial amounts and available Myki balances are validated before relevant operations are processed.
-
-### Database Transaction Management
-Database commits and rollbacks help maintain data consistency when performing database operations.
-
-### Data Visualisation
-Matplotlib is integrated to transform financial records into charts and visual reports.
-
-### Data Export
-CSV export functionality allows financial records to be used outside the application for additional review and analysis.
-
----
-
-## Technology Stack
-
-| Layer | Technology | Purpose |
-|---|---|---|
-| Programming Language | Python 3.10+ | Application logic and data processing |
-| GUI Framework | Tkinter / ttk | Desktop interface and user interaction |
-| Database | SQLite | Relational data storage |
-| Database Interface | sqlite3 | Database connections and SQL queries |
-| Data Visualisation | Matplotlib | Financial charts and reports |
-| Version Control | Git | Source code version management |
-| Repository Hosting | GitHub | Project hosting and collaboration |
-
----
-
-## Application Architecture
-
-The application follows a modular architecture in which each Python module is responsible for a specific area of functionality.
-
-### Module Responsibilities
-
-| Module | Responsibility |
+| Area | Implementation |
 |---|---|
-| `main.py` | Application entry point, authentication interface and navigation |
-| `database.py` | SQLite connections, database schema and authentication functions |
-| `dashboard.py` | Financial overview and recent transactions |
-| `expenses.py` | Income and expense management |
-| `myki.py` | Myki card management, top-ups, travel deductions and history |
-| `budget.py` | Monthly budget creation and spending management |
-| `reports.py` | Financial reports, Matplotlib charts and CSV export |
+| Programming language | Python |
+| GUI framework | Tkinter and ttk |
+| Database | SQLite |
+| Data visualisation | Matplotlib |
+| Authentication | PBKDF2-HMAC-SHA256 |
+| Database operations | SQL and CRUD |
+| Data export | CSV |
+| Version control | Git and GitHub |
 
-### Database Design
+### Key Development Concepts
 
-The application uses SQLite as its relational database management system.
-
-The database consists of five main tables:
-
-| Table | Responsibility |
-|---|---|
-| `users` | Stores user account information and password hashes |
-| `transactions` | Stores income and expense records |
-| `myki_cards` | Stores registered Myki cards and current balances |
-| `myki_history` | Records Myki top-ups and travel expenses |
-| `budgets` | Stores monthly budget allocations |
-
-User-specific financial records are associated with their respective accounts through `user_id`.
-
-This structure supports organised data storage, account-level data separation and relationships between different application components.
+- **Modular architecture:** Separates application functionality into individual Python modules.
+- **Database management:** Uses SQLite to store users, transactions, Myki records, and budget information.
+- **Password security:** Stores password hashes rather than plain-text passwords.
+- **User data separation:** Uses user IDs to associate records with their respective accounts.
+- **Input validation:** Checks user input before performing database operations.
+- **Error handling:** Uses appropriate exception handling and database transaction management.
+- **Data visualisation:** Uses Matplotlib to present financial information visually.
 
 ---
 
@@ -200,13 +111,13 @@ Melbourne-Student-Tracker/
 │
 ├── assets/
 │   ├── dashboard.png
-│   ├── expenses.png
+│   ├── expense.png
 │   ├── myki.png
 │   ├── budget.png
-│   └── reports.png
+│   └── report.png
 │
 ├── database/
-│   └── (SQLite database generated locally)
+│   └── tracker.db
 │
 ├── script/
 │   ├── main.py
@@ -218,61 +129,55 @@ Melbourne-Student-Tracker/
 │   └── reports.py
 │
 ├── .gitignore
-├── LICENSE
+├── requirements.txt
 ├── README.md
-└── requirements.txt
+└── LICENSE
 ```
 
-The SQLite database is generated locally when the application initialises its database setup.
+### Module Responsibilities
+
+| File | Responsibility |
+|---|---|
+| `main.py` | Application entry point, navigation, and authentication interface |
+| `database.py` | Database connection, table creation, and authentication functions |
+| `dashboard.py` | Financial overview and dashboard information |
+| `expenses.py` | Income and expense transaction management |
+| `myki.py` | Myki card and transport transaction management |
+| `budget.py` | Monthly budget management |
+| `reports.py` | Financial reports, analytics, and CSV export |
+
+The SQLite database is generated locally by the application and is not intended to be committed with personal user data.
 
 ---
 
 ## Application Screenshots
 
-The following screenshots showcase the application's main interfaces and demonstrate how its different modules work together.
+### Dashboard
+![Dashboard](assets/dashboard.png)
 
-### Financial Dashboard
+### Expense Management
+![Expense Management](assets/expense.png)
 
-An overview of recorded income, expenses, remaining balance and Myki card balances.
+### Myki Management
+![Myki Management](assets/myki.png)
 
-![Financial Dashboard](assets/dashboard.png)
+### Monthly Budget
+![Monthly Budget](assets/budget.png)
 
-### Expenses Tracker
-
-Manage income and expenses through categorised financial transactions.
-
-![Expenses Tracker](assets/expense.png)
-
-### Myki Card Management
-
-Monitor multiple Myki cards, record top-ups and manage simulated travel expenses.
-
-![Myki Tracker](assets/myki.png)
-
-### Monthly Budget Planner
-
-Set spending limits and compare budget allocations against actual expenses.
-
-![Monthly Budget Planner](assets/budget.png)
-
-### Financial Reports & Analytics
-
-Review financial information through visual reports and data exports.
-
+### Financial Reports
 ![Financial Reports](assets/report.png)
 
 ---
 
-## Installation & Setup
+## Installation and Setup
 
-### Prerequisites
+### Requirements
 
-Ensure the following are installed:
-
-- Python 3.10 or later.
-- pip package manager.
-- Git.
-- Tkinter support in your Python installation.
+- Python 3.10 or later
+- Tkinter
+- SQLite
+- Matplotlib
+- Git
 
 ### 1. Clone the Repository
 
@@ -302,7 +207,7 @@ source .venv/bin/activate
 
 **Windows**
 
-```powershell
+```bash
 .venv\Scripts\activate
 ```
 
@@ -318,87 +223,92 @@ pip install -r requirements.txt
 python script/main.py
 ```
 
-The application initialises its SQLite database through the database setup function when launched.
+The application will initialise its local SQLite database when required.
 
 ---
 
-## Data Management & Security Considerations
+## Security and Data Management
 
-The application incorporates several measures to support responsible handling of user information.
+The application incorporates several basic security and data management practices:
 
-- Passwords are stored as derived password hashes rather than plaintext passwords.
-- Individual salts are used during password hashing.
-- Financial records are associated with user accounts.
-- SQLite foreign-key enforcement supports relational integrity.
-- Input validation helps prevent invalid financial operations.
-- Database transactions support consistent data updates.
-- The local SQLite database is generated and maintained on the user's machine.
+- Passwords are hashed using PBKDF2-HMAC-SHA256 with individual salts.
+- Plain-text passwords are not stored in the database.
+- User IDs are used to associate financial records with individual accounts.
+- SQLite foreign-key enforcement is enabled through the database connection.
+- Input validation helps prevent invalid financial transactions.
+- Database operations use parameterised SQL queries.
 
-**Privacy consideration:** Users should not commit their local database or private application data to a public repository. The `.gitignore` file should exclude generated database files and other sensitive local information.
+**Important:** This is an educational portfolio project, not a production-ready financial application. It has not been designed as a replacement for professional financial software or an official Myki service.
 
 ---
 
-## Testing & Quality Assurance
+## Testing
 
-Testing is important for ensuring that the application behaves correctly and handles unexpected situations appropriately.
+The following scenarios are relevant to evaluating the application's functionality:
 
-The following areas are intended to be covered through manual and automated testing:
-
-| Testing Area | Test Scenario |
+| Test Area | Test Scenario |
 |---|---|
-| Authentication | Register an account and log in |
-| Authentication | Reject incorrect passwords |
-| Registration | Prevent duplicate email registration |
-| Data Separation | Ensure users cannot access another user's records |
-| Transactions | Validate financial amounts before saving |
-| Expenses | Add, view and delete financial transactions |
-| Myki | Record top-ups and update card balances |
-| Myki | Prevent deductions exceeding available balances |
-| Budget | Compare actual spending against allocated limits |
-| Reports | Verify financial summaries and chart calculations |
-| CSV Export | Confirm exported records contain expected information |
+| Registration | Register a new user with valid information |
+| Login | Sign in using valid and invalid credentials |
+| Transactions | Add and delete income and expense records |
+| User separation | Verify that users only access their own records |
+| Myki | Record top-ups and transport expenses |
+| Budget | Create and update monthly spending limits |
+| Reports | Review financial summaries and export records |
+| Validation | Test empty, invalid, zero, and negative amounts |
 
-Automated unit and integration testing will be expanded as the project develops.
+Testing results should be documented after each scenario has been executed.
 
 ---
 
 ## Future Improvements
 
-Although the application provides its core financial management functionality, several opportunities remain for further development.
+Potential improvements for future versions include:
 
-### Testing & Reliability
-- Expand automated unit and integration testing.
-- Improve error handling and edge-case coverage.
-- Strengthen database integrity checks.
-
-### Financial Analytics
-- Introduce more detailed monthly spending comparisons.
-- Add historical financial trends.
-- Provide additional spending insights and visualisations.
-
-### User Experience
-- Improve interface responsiveness and accessibility.
-- Refine dashboard layouts and navigation.
-- Introduce additional interface customisation.
-
-### Application Development
-- Expand financial reporting capabilities.
-- Improve data export options.
-- Explore additional ways to organise and analyse financial records.
+- Automated unit and integration testing.
+- Monthly and yearly financial comparisons.
+- More detailed spending analytics.
+- Improved interface accessibility and responsiveness.
+- Additional chart types and financial visualisations.
+- More comprehensive reporting and export options.
+- Improved application packaging for easier installation.
 
 ---
 
-## Learning Outcomes
+## What I Learned
 
-Developing this project has provided practical experience in several areas of software development:
+Through developing this project, I gained practical experience in:
 
-- **Python Programming:** Applying Python to develop a functional desktop application.
-- **GUI Development:** Designing interactive interfaces using Tkinter and ttk.
-- **Database Design:** Creating and managing relational database structures using SQLite.
-- **SQL & CRUD Operations:** Implementing Create, Read, Update and Delete operations.
-- **Authentication:** Understanding password hashing, salts and password verification.
-- **Software Architecture:** Organising application functionality into independent modules.
-- **Data Validation:** Handling user inputs and validating financial operations.
-- **Error Handling:** Managing database operations and unexpected application errors.
-- **Data Visualisation:** Presenting financial information through Matplotlib.
-- **Version Control:** Managing source code
+- Python programming and object-oriented programming.
+- Building desktop interfaces with Tkinter.
+- Designing and managing relational databases with SQLite.
+- Implementing CRUD operations.
+- Creating user authentication and password hashing.
+- Handling user input and application errors.
+- Performing financial calculations.
+- Presenting data with Matplotlib.
+- Organising a project using modular architecture.
+- Using Git and GitHub for version control and project documentation.
+
+---
+
+## Author
+
+**Chhay Hok Heng**
+
+Foundation Studies of IT — RMIT University
+
+Developed as a personal software development portfolio project.
+
+**GitHub Repository:**  
+[Melbourne Myki & Student Budget Tracker](https://github.com/Hok-oss/Melbourne-Student-Tracker)
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Chhay Hok Heng.
+
+You are free to use, copy, modify, distribute, and sublicense this software, subject to the conditions of the MIT License.
