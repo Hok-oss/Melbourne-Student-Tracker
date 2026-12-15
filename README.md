@@ -258,4 +258,5 @@ Potential areas for further development include:
 
 ---
 
-**Developed as a personal software development portfolio project.**
+## Author
+**Chhay Hok Heng** — Foundation Studies of IT student, RMIT University
