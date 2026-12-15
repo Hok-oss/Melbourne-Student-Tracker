@@ -14,7 +14,7 @@ def connect_db():
 def create_tables():
     """Create all application database tables."""
     # Create a database folder if it doesn't exist
-    os.makedirs("database", exist_ok = True)
+    os.makedirs(os.path.dirname(DATABASE_PATH), exist_ok=True)
     con = connect_db()
     cur = con.cursor()
     cur.execute(""" Create table if not exists users(
@@ -117,18 +117,26 @@ def login_user(email, password):
     finally:
         conn.close()
 if __name__ == "__main__":
-    create_tables() 
-    print("Database setup complete.")
-    conn = connect_db()
-    cur = conn.cursor()
-    cur.execute("SELECT name FROM sqlite_master WHERE type = 'table';")
-    tables = cur.fetchall()
-    for table in tables:
-        print("Created table", table[0])
-    conn.close()  
-    print("\nTesting registration...")
-    success, message = register_user("Test Student", "test@example.com", "Hello12345")
-    print("\nTesting login...")
-    success, message, user_id = login_user("test@example.com", "Hello12345")
-    print(message)
-    print("User ID:", user_id)
+    import tempfile
+    original_path = DATABASE_PATH
+    with tempfile.NamedTemporaryFile(suffix=".db") as tmp_db:
+        DATABASE_PATH = tmp_db.name
+        try:
+            create_tables()
+            print("Database setup complete.")
+            conn = connect_db()
+            cur = conn.cursor()
+            cur.execute("SELECT name FROM sqlite_master WHERE type = 'table';")
+            tables = cur.fetchall()
+            for table in tables:
+                print("Created table", table[0])
+            conn.close()
+            print("\nTesting registration...")
+            success, message = register_user("Test Student", "test@example.com", "Hello12345")
+            print(message)
+            print("\nTesting login...")
+            success, message, user_id = login_user("test@example.com", "Hello12345")
+            print(message)
+            print("User ID:", user_id)
+        finally:
+            DATABASE_PATH = original_path
