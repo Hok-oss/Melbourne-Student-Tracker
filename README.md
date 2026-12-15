@@ -214,7 +214,7 @@ The following screenshots demonstrate the main interfaces of the application.
 
 ### Expenses Tracker
 
-![Expenses Tracker](assets/expenses.png)
+![Expenses Tracker](assets/expense.png)
 
 ### Myki Tracker
 
@@ -226,7 +226,7 @@ The following screenshots demonstrate the main interfaces of the application.
 
 ### Financial Reports
 
-![Financial Reports](assets/reports.png)
+![Financial Reports](assets/report.png)
 
 ---
 
